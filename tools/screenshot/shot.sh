@@ -26,3 +26,18 @@ adb shell uiautomator dump /sdcard/u.xml && adb pull /sdcard/u.xml shots/final.x
 echo "UITEXT: $(grep -o ' text="[^"]\+"' shots/final.xml | cut -d'"' -f2 | tr '\n' '|')"
 adb logcat -d -b crash | tail -40
 adb shell pidof io.github.brianhariutomo19.rainai.dev && echo APP_ALIVE
+for tab in Chats Settings Profile Home; do
+  adb shell uiautomator dump /sdcard/u.xml && adb pull /sdcard/u.xml shots/t.xml
+  xy=$(python3 -c '
+import re,sys
+for n in re.findall(r"<node [^>]*>",open("shots/t.xml").read()):
+    if re.search(r" text=\"%s\""%sys.argv[1],n):
+        a,b,c,d=map(int,re.findall(r"\d+",re.search(r"bounds=\"([^\"]*)\"",n).group(1)));last=((a+c)//2,(b+d)//2)
+print(*last)' $tab)
+  adb shell input tap $xy; sleep 6
+  adb exec-out screencap -p > shots/$tab.png
+  adb shell uiautomator dump /sdcard/u.xml && adb pull /sdcard/u.xml shots/$tab.xml
+  echo "TAB_$tab: $(grep -o ' text="[^"]\+"' shots/$tab.xml | cut -d'"' -f2 | head -25 | tr '\n' '|')"
+done
+adb logcat -d -b crash | tail -30
+adb shell pidof io.github.brianhariutomo19.rainai.dev && echo APP_STILL_ALIVE
