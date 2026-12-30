@@ -1,0 +1,23 @@
+#!/bin/bash
+set -x
+mkdir -p shots
+adb install -r app/build/outputs/apk/debug/*.apk
+adb shell monkey -p io.github.brianhariutomo19.rainai.dev -c android.intent.category.LAUNCHER 1
+sleep 25
+for i in 1 2 3; do
+  adb exec-out screencap -p > shots/step$i.png
+  adb shell uiautomator dump /sdcard/u.xml && adb pull /sdcard/u.xml shots/step$i.xml
+  # tutup dialog awal bila ada
+  xy=$(python3 - shots/step$i.xml <<'PY'
+import re,sys
+for n in re.findall(r'<node [^>]*>',open(sys.argv[1]).read()):
+    t=re.search(r' text="([^"]*)"',n).group(1)
+    if t.strip().lower() in ('agree','i agree','accept','continue','ok','got it','allow','confirm','agree and continue'):
+        a,b,c,d=map(int,re.findall(r'\d+',re.search(r'bounds="([^"]*)"',n).group(1)))
+        print((a+c)//2,(b+d)//2);break
+PY
+)
+  [ -z "$xy" ] && break
+  adb shell input tap $xy
+  sleep 8
+done
