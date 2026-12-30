@@ -1,7 +1,7 @@
 #!/bin/bash
 set -x
 mkdir -p shots
-adb install -r app/build/outputs/apk/debug/*.apk
+adb install -r app/build/outputs/apk/demo/*.apk
 adb shell monkey -p io.github.brianhariutomo19.rainai.dev -c android.intent.category.LAUNCHER 1
 sleep 25
 for i in 1 2 3; do
@@ -21,3 +21,8 @@ PY
   adb shell input tap $xy
   sleep 8
 done
+adb exec-out screencap -p > shots/final.png
+adb shell uiautomator dump /sdcard/u.xml && adb pull /sdcard/u.xml shots/final.xml
+echo "UITEXT: $(grep -o ' text="[^"]\+"' shots/final.xml | cut -d'"' -f2 | tr '\n' '|')"
+adb logcat -d -b crash | tail -40
+adb shell pidof io.github.brianhariutomo19.rainai.dev && echo APP_ALIVE
