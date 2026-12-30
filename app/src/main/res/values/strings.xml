@@ -1589,4 +1589,10 @@
     <string name="provider_lan_allow">Allow access to models on the local network</string>
     <string name="provider_lan_open_settings">Open settings to allow local network access</string>
     <string name="generation_error_network_lan_hint">Could not reach the model service. Check your connection. If the model runs on another device on your network, allow local network access in the model configuration.</string>
+    <string name="nav_chats">Chats</string>
+    <string name="nav_profile">Profile</string>
+    <string name="category_for_you">For you</string>
+    <string name="category_female">Female</string>
+    <string name="category_male">Male</string>
+    <string name="chat_online">online</string>
 </resources>

@@ -18,12 +18,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ChatBubble
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -108,7 +113,13 @@ private fun MainNormal(
                 content = {
                     pageStateHolder.SaveableStateProvider(uiState.selectedPage.name) {
                         when (uiState.selectedPage) {
-                            MainPage.Home -> MainHomePage(uiState.homeState, emit)
+                            MainPage.Home -> MainCharacterHomePage(uiState.homeState, emit)
+                            MainPage.Chats -> MainChatsPage(uiState.homeState, emit)
+                            MainPage.Profile -> MainProfilePage(
+                                homeState = uiState.homeState,
+                                identity = uiState.settingsState.identityState,
+                                emit = emit,
+                            )
                             MainPage.Settings -> MainSettingsPage(
                                 state = uiState.settingsState,
                                 emit = emit,
@@ -120,11 +131,8 @@ private fun MainNormal(
                 overlay = {
                     Box(Modifier.fillMaxSize()) {
                         val selectionState = uiState.homeState.activeSelection
-                        val barModifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .padding(horizontal = 24.dp, vertical = 16.dp)
-                            .navigationBarsPadding()
-                        if (selectionState != null && uiState.selectedPage == MainPage.Home) {
+                        val barModifier = Modifier.align(Alignment.BottomCenter)
+                        if (selectionState != null && uiState.selectedPage == MainPage.Chats) {
                             MultiSelectBottomBar(
                                 modifier = barModifier,
                                 selectedCount = selectionState.selectedItems.size,
@@ -156,37 +164,21 @@ private fun MainBottomBar(
     selectedPage: MainPage,
     emit: MainUiIntent.() -> Unit,
 ) {
-    AppSurface(
-        kind = PageSurfaceKind.BottomBar,
+    NavigationBar(
         modifier = modifier,
-        shape = RoundedCornerShape(32.dp),
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-        border = BorderStroke(
-            width = 0.5.dp,
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.22f),
-        ),
-        shadowElevation = 6.dp,
+        containerColor = MaterialTheme.colorScheme.background,
     ) {
-        Row(
-            modifier = Modifier
-                .padding(horizontal = 12.dp, vertical = 6.dp)
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            MainBottomBarItem(
-                selected = selectedPage == MainPage.Home,
-                onClick = { MainUiIntent.SelectPage(MainPage.Home).emit() },
-                icon = Icons.Rounded.Home,
-                label = stringResource(R.string.home),
-                modifier = Modifier.weight(1f),
-            )
-            MainBottomBarItem(
-                selected = selectedPage == MainPage.Settings,
-                onClick = { MainUiIntent.SelectPage(MainPage.Settings).emit() },
-                icon = Icons.Rounded.Settings,
-                label = stringResource(R.string.settings),
-                modifier = Modifier.weight(1f),
+        listOf(
+            Triple(MainPage.Home, Icons.Rounded.Home, R.string.home),
+            Triple(MainPage.Chats, Icons.Rounded.ChatBubble, R.string.nav_chats),
+            Triple(MainPage.Settings, Icons.Rounded.Settings, R.string.settings),
+            Triple(MainPage.Profile, Icons.Rounded.Person, R.string.nav_profile),
+        ).forEach { (page, icon, label) ->
+            NavigationBarItem(
+                selected = selectedPage == page,
+                onClick = { MainUiIntent.SelectPage(page).emit() },
+                icon = { Icon(imageVector = icon, contentDescription = null) },
+                label = { Text(stringResource(label)) },
             )
         }
     }

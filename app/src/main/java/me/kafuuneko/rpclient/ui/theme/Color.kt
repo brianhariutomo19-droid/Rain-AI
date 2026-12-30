@@ -3,34 +3,34 @@ package me.kafuuneko.rpclient.ui.theme
 import androidx.compose.ui.graphics.Color
 
 // 背景颜色（浅色模式与暗色模式）
-val BackgroundColor = Color(0xFFF8FAFC)
-val BackgroundDarkColor = Color(0xFF090C10)
+val BackgroundColor = Color(0xFFFFFFFF)
+val BackgroundDarkColor = Color(0xFF15162B)
 
 // 主色（浅色模式与暗色模式 - 现代鸢尾靛蓝 / 沉浸蓝）
-val PrimaryColor = Color(0xFF3B66F5)
-val PrimaryDarkColor = Color(0xFF4C75F8)
+val PrimaryColor = Color(0xFF6C5CE7)
+val PrimaryDarkColor = Color(0xFF8477EE)
 
 // 辅助色（浅色模式与暗色模式）
 val SecondaryColor = Color(0xFF475569)
 val SecondaryDarkColor = Color(0xFF94A3B8)
 
 // 主色与辅助色容器颜色
-val PrimaryContainerColor = Color(0xFFEEF2FF)
-val PrimaryContainerDarkColor = Color(0xFF182238)
-val SecondaryContainerColor = Color(0xFFE2E8F0)
-val SecondaryContainerDarkColor = Color(0xFF1E283D)
+val PrimaryContainerColor = Color(0xFFECEAFD)
+val PrimaryContainerDarkColor = Color(0xFF2E2A5C)
+val SecondaryContainerColor = Color(0xFFEEEEF2)
+val SecondaryContainerDarkColor = Color(0xFF2B2D47)
 
 // 卡片与表面元素颜色
 val SurfaceColor = Color(0xFFFFFFFF)
-val SurfaceDarkColor = Color(0xFF111722)
-val SurfaceVariantColor = Color(0xFFF1F5F9)
-val SurfaceVariantDarkColor = Color(0xFF182030)
+val SurfaceDarkColor = Color(0xFF1E2038)
+val SurfaceVariantColor = Color(0xFFF7F7FA)
+val SurfaceVariantDarkColor = Color(0xFF23253F)
 
 // 边框颜色（微弱高光边框）
 val OutlineColor = Color(0xFF94A3B8)
 val OutlineDarkColor = Color(0xFF64748B)
-val OutlineVariantColor = Color(0xFFE2E8F0)
-val OutlineVariantDarkColor = Color(0xFF232D40)
+val OutlineVariantColor = Color(0xFFE6E6EE)
+val OutlineVariantDarkColor = Color(0xFF2B2D47)
 
 // 极细微弱边框（用于去重描边后的高光微修饰）
 val HairlineBorderLight = Color(0x180F172A)
@@ -51,24 +51,24 @@ val AccentVioletColor = Color(0xFF8B5CF6)
 val AccentRedColor = Color(0xFFEF4444)
 
 // 浅色背景色上的文本颜色
-val OnBackgroundColor = Color(0xFF0F172A)
+val OnBackgroundColor = Color(0xFF1A1A1A)
 
 // 暗色背景色上的文本颜色
-val OnBackgroundDarkColor = Color(0xFFF1F5F9)
+val OnBackgroundDarkColor = Color(0xFFEAEAF4)
 
 // 主色上的文本颜色
 val OnPrimaryColor = Color(0xFFFFFFFF)
 val OnPrimaryDarkColor = Color(0xFFFFFFFF)
 
 // 表面上的文本颜色
-val OnSurfaceColor = Color(0xFF0F172A)
-val OnSurfaceDarkColor = Color(0xFFF1F5F9)
-val OnSurfaceVariantColor = Color(0xFF64748B)
-val OnSurfaceVariantDarkColor = Color(0xFF94A3B8)
+val OnSurfaceColor = Color(0xFF1A1A1A)
+val OnSurfaceDarkColor = Color(0xFFEAEAF4)
+val OnSurfaceVariantColor = Color(0xFF6C6C7A)
+val OnSurfaceVariantDarkColor = Color(0xFF9A9AB0)
 
 // 容器上的文本颜色（用于 FilterChip 选态、高亮胶囊等）
-val OnPrimaryContainerColor = Color(0xFF1E3A8A)
-val OnPrimaryContainerDarkColor = Color(0xFFD3E0FF)
+val OnPrimaryContainerColor = Color(0xFF3B2FA8)
+val OnPrimaryContainerDarkColor = Color(0xFFDEDAFF)
 
 val OnSecondaryContainerColor = Color(0xFF1E293B)
 val OnSecondaryContainerDarkColor = Color(0xFFD3E0FF)

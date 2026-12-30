@@ -10,6 +10,8 @@ data class MainRecentCharacterItem(
     val latestTitle: String,
     val latestTime: Long,
     val contentCount: Int,
+    val description: String = "",
+    val tags: String = "",
 )
 
 /**
@@ -24,4 +26,6 @@ internal fun RecentCharacterOverview.toUiModel(): MainRecentCharacterItem = Main
     latestTitle = latestTitle,
     latestTime = latestTime,
     contentCount = contentCount,
+    description = description,
+    tags = tags,
 )
