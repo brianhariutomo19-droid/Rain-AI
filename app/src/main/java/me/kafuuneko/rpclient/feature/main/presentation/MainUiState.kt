@@ -148,7 +148,11 @@ sealed class MainChatImportLoadState {
 enum class MainPage {
     Home,
 
-    Settings
+    Chats,
+
+    Settings,
+
+    Profile
 }
 
 /** 校验最大生成 Token 是否大于等于上下文总 Token 限制。 */

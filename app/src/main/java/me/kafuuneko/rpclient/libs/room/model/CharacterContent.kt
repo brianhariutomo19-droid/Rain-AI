@@ -23,4 +23,6 @@ data class RecentCharacterOverview(
     val latestTitle: String,
     val latestTime: Long,
     val contentCount: Int,
+    val description: String = "",
+    val tags: String = "",
 )

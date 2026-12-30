@@ -85,6 +85,8 @@ sealed class MainUiIntent {
 
     data object OpenCharacterManager : MainUiIntent()
 
+    data object CreateCharacter : MainUiIntent()
+
     data object OpenWorldBookManager : MainUiIntent()
 
     data object OpenProviderManager : MainUiIntent()
