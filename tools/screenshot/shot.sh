@@ -12,7 +12,7 @@ for i in 1 2 3; do
 import re,sys
 for n in re.findall(r'<node [^>]*>',open(sys.argv[1]).read()):
     t=re.search(r' text="([^"]*)"',n).group(1)
-    if t.strip().lower() in ('agree','i agree','accept','continue','ok','got it','allow','confirm','agree and continue'):
+    if t.strip().lower() in ('i understand','agree','i agree','accept','continue','ok','got it','allow','confirm','agree and continue'):
         a,b,c,d=map(int,re.findall(r'\d+',re.search(r'bounds="([^"]*)"',n).group(1)))
         print((a+c)//2,(b+d)//2);break
 PY
