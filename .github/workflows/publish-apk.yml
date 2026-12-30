@@ -21,11 +21,11 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/demo/*.apk RainAI-1.0.0.apk
-          gh release create v1.0.0 RainAI-1.0.0.apk --target 9785634244b4944b18469e8dccdb8572e213a8e7 --title "Rain AI 1.0.0" --notes "Rilis pertama Rain AI, fork dari RPClient (KafuuNeko, lisensi MIT).
+          cp app/build/outputs/apk/demo/*.apk RainAI-1.1.0.apk
+          gh release create v1.1.0 RainAI-1.1.0.apk --target e5687084036cfd04d4aee0197ef3b93370a50d67 --title "Rain AI 1.1.0" --notes "Tampilan baru.
 
-          - 10 karakter bawaan berbahasa Indonesia
-          - Halaman utama baru: tema gelap dan kartu karakter besar
-          - Butuh Android 8.0 ke atas dan API key sendiri
+          - Menu Home, Chats, Setelan, Profil
+          - Home dengan kartu karakter dua kolom dan filter
+          - Warna baru
 
-          Catatan: APK ditandatangani dengan kunci pengembangan publik, cocok untuk uji coba."
+          Bisa dipasang menimpa 1.0.0. Sebaiknya backup data dulu."
