@@ -37,7 +37,7 @@ object AppModel : KotprefModel() {
 
     /** 首页最近区域的稳定模式编码，默认显示最近内容。 */
     var homeRecentMode by intPref(
-        default = HomeRecentMode.RecentContent.persistedValue,
+        default = HomeRecentMode.RecentCharacters.persistedValue,
         commitByDefault = true
     )
 
@@ -65,7 +65,7 @@ object AppModel : KotprefModel() {
     // 配色与明暗模式分开保存，切换配色不改变用户的明暗偏好。
     var themePalette by stringPref(default = "classic")
 
-    var themeMode by stringPref(default = AppThemeMode.FollowSystem.persistedValue)
+    var themeMode by stringPref(default = AppThemeMode.Dark.persistedValue)
 
     // 摘要专用模型配置 ID；0 表示跟随当前全局模型配置。
     var summaryLLMProvider by longPref()

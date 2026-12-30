@@ -1,0 +1,27 @@
+name: Debug APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ui-home-redesign]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RainAI-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

@@ -94,7 +94,6 @@ import me.kafuuneko.rpclient.ui.widgets.AppCard
 import me.kafuuneko.rpclient.ui.widgets.AppSurface
 import me.kafuuneko.rpclient.ui.widgets.PageFilterChip as FilterChip
 import me.kafuuneko.rpclient.ui.widgets.RecentContentCard
-import me.kafuuneko.rpclient.ui.widgets.RpIconBubble
 import me.kafuuneko.rpclient.ui.widgets.RpInfoCard
 import me.kafuuneko.rpclient.ui.widgets.RpLazyColumn
 
@@ -173,79 +172,6 @@ private fun HeroEntryCard(
                 }
             }
         }
-    }
-}
-
-/** 顶部快捷行动双栏卡片（群聊与故事创作）。 */
-@Composable
-private fun HomeQuickActionCard(
-    modifier: Modifier = Modifier,
-    icon: ImageVector,
-    title: String,
-    onClick: () -> Unit,
-) {
-    // 快捷入口共用卡片点击语义，避免额外的矩形焦点层。
-    AppCard(
-        modifier = modifier,
-        onClick = onClick,
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(
-            width = 0.5.dp,
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.22f),
-        ),
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            RpIconBubble(icon = icon, modifier = Modifier.size(36.dp))
-            Spacer(modifier = Modifier.width(10.dp))
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
-}
-
-/** 首页资产快捷管理金刚区（角色卡、世界书、Regex 脚本）。 */
-@Composable
-private fun HomeAssetDock(
-    resourceState: MainHomeResourceState,
-    emit: MainUiIntent.() -> Unit,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        HomeAssetCapsule(
-            modifier = Modifier.weight(1f),
-            icon = Icons.Rounded.Person,
-            title = stringResource(R.string.character),
-            count = resourceState.totalCharacters,
-            onClick = { MainUiIntent.OpenCharacterManager.emit() },
-        )
-        HomeAssetCapsule(
-            modifier = Modifier.weight(1f),
-            icon = Icons.Rounded.Book,
-            title = stringResource(R.string.world_book),
-            count = resourceState.totalWorldBooks,
-            onClick = { MainUiIntent.OpenWorldBookManager.emit() },
-        )
-        HomeAssetCapsule(
-            modifier = Modifier.weight(1f),
-            icon = Icons.Rounded.DataObject,
-            title = stringResource(R.string.regex_script_title),
-            count = null,
-            onClick = { MainUiIntent.OpenRegexScripts.emit() },
-        )
     }
 }
 
@@ -386,26 +312,55 @@ private fun LazyListScope.homeEntryItems(
         )
     }
     item {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            HomeQuickActionCard(
-                modifier = Modifier.weight(1f),
-                icon = Icons.Rounded.Groups,
-                title = stringResource(R.string.group_chat),
-                onClick = { MainUiIntent.OpenCreateGroupChat.emit() },
-            )
-            HomeQuickActionCard(
-                modifier = Modifier.weight(1f),
-                icon = Icons.Rounded.AutoStories,
-                title = stringResource(R.string.story_create_story),
-                onClick = { MainUiIntent.OpenCreateStory.emit() },
-            )
-        }
+        HomeShortcutRow(resourceState, emit)
     }
-    item {
-        HomeAssetDock(resourceState, emit)
+}
+
+/** 单行横向滑动的快捷入口，为角色大图腾出首屏空间。 */
+@Composable
+private fun HomeShortcutRow(
+    resourceState: MainHomeResourceState,
+    emit: MainUiIntent.() -> Unit,
+) {
+    val itemModifier = Modifier.width(96.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        HomeAssetCapsule(
+            modifier = itemModifier,
+            icon = Icons.Rounded.Person,
+            title = stringResource(R.string.character),
+            count = resourceState.totalCharacters,
+            onClick = { MainUiIntent.OpenCharacterManager.emit() },
+        )
+        HomeAssetCapsule(
+            modifier = itemModifier,
+            icon = Icons.Rounded.Groups,
+            title = stringResource(R.string.group_chat),
+            onClick = { MainUiIntent.OpenCreateGroupChat.emit() },
+        )
+        HomeAssetCapsule(
+            modifier = itemModifier,
+            icon = Icons.Rounded.AutoStories,
+            title = stringResource(R.string.story_create_story),
+            onClick = { MainUiIntent.OpenCreateStory.emit() },
+        )
+        HomeAssetCapsule(
+            modifier = itemModifier,
+            icon = Icons.Rounded.Book,
+            title = stringResource(R.string.world_book),
+            count = resourceState.totalWorldBooks,
+            onClick = { MainUiIntent.OpenWorldBookManager.emit() },
+        )
+        HomeAssetCapsule(
+            modifier = itemModifier,
+            icon = Icons.Rounded.DataObject,
+            title = stringResource(R.string.regex_script_title),
+            onClick = { MainUiIntent.OpenRegexScripts.emit() },
+        )
     }
 }
 

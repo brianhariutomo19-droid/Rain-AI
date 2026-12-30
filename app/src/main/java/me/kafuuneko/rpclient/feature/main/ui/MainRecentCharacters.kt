@@ -1,14 +1,24 @@
 package me.kafuuneko.rpclient.feature.main.ui
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Person
@@ -26,20 +36,24 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import me.kafuuneko.rpclient.R
 import me.kafuuneko.rpclient.feature.main.model.items.MainRecentCharacterItem
 import me.kafuuneko.rpclient.feature.main.presentation.MainHomeRecentState
 import me.kafuuneko.rpclient.feature.main.presentation.MainUiIntent
 import me.kafuuneko.rpclient.model.HomeRecentMode
-import me.kafuuneko.rpclient.ui.widgets.RecentContentCard
-import me.kafuuneko.rpclient.ui.widgets.RecentContentIconSize
 import me.kafuuneko.rpclient.ui.widgets.RpInfoCard
-import me.kafuuneko.rpclient.utils.formatTimestamp
 
 /** 最近区域的标题同时作为下拉入口；是否展开只是当前控件的临时状态。 */
 @Composable
@@ -88,7 +102,11 @@ private fun HomeRecentMode.titleRes(): Int = when (this) {
     HomeRecentMode.RecentCharacters -> R.string.home_recent_characters
 }
 
-private fun recentCharacterKey(id: Long) = "character-$id"
+private const val CHARACTER_COLUMNS = 2
+
+/** 网格行以首个角色作为稳定键。 */
+private fun recentCharacterRowKey(row: List<MainRecentCharacterItem>) =
+    "character-row-${row.first().characterId}"
 
 /** 依据首页列表的真实可见范围请求头像，资源入口和屏外角色不参与解码。 */
 @Composable
@@ -97,15 +115,18 @@ internal fun RecentAvatarViewport(
     characters: List<MainRecentCharacterItem>,
     emit: MainUiIntent.() -> Unit,
 ) {
-    val sizePx = with(LocalDensity.current) { RecentContentIconSize.roundToPx() }
+    // 大图卡片约占半个屏幕宽度，解码尺寸随之确定。
+    val sizePx = with(LocalDensity.current) {
+        (LocalConfiguration.current.screenWidthDp.dp / CHARACTER_COLUMNS).roundToPx()
+    }
     // 视口计算只处理列表键，不在 Compose 中读取或解码文件。
     LaunchedEffect(listState, characters, sizePx) {
-        val avatarByKey =
-            characters.associate { recentCharacterKey(it.characterId) to it.avatarUuid }
+        val avatarsByKey = characters.chunked(CHARACTER_COLUMNS).associate { row ->
+            recentCharacterRowKey(row) to row.map { it.avatarUuid }.filter(String::isNotBlank)
+        }
         snapshotFlow {
-            listState.layoutInfo.visibleItemsInfo.mapNotNullTo(mutableSetOf()) { item ->
-                avatarByKey[item.key]?.takeIf(String::isNotBlank)
-            }
+            listState.layoutInfo.visibleItemsInfo
+                .flatMapTo(mutableSetOf()) { avatarsByKey[it.key].orEmpty() }
         }.collect { uuids ->
             MainUiIntent.VisibleRecentAvatarsChanged(
                 avatarUuids = uuids,
@@ -132,21 +153,86 @@ internal fun LazyListScope.recentCharacterItems(
         }
         return
     }
-    // 复用最近内容卡片，每个角色只占一行。
-    items(items = state.characters, key = { recentCharacterKey(it.characterId) }) { character ->
-        RecentContentCard(
-            accentKey = character.characterName,
-            avatar = state.avatars[character.avatarUuid],
-            icon = Icons.Rounded.Person,
-            title = character.characterName.ifBlank { stringResource(R.string.unknown_character) },
-            preview = character.latestTitle,
-            metadata = listOf(
-                stringResource(R.string.character_content_count, character.contentCount),
-                character.latestTime.formatTimestamp("MM-dd HH:mm"),
-            ),
-            onClick = {
-                MainUiIntent.OpenCharacterContent(characterId = character.characterId).emit()
-            },
-        )
+    items(
+        items = state.characters.chunked(CHARACTER_COLUMNS),
+        key = ::recentCharacterRowKey,
+    ) { row ->
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            row.forEach { character ->
+                CharacterPortraitCard(
+                    modifier = Modifier.weight(1f),
+                    character = character,
+                    avatar = state.avatars[character.avatarUuid],
+                    onClick = {
+                        MainUiIntent.OpenCharacterContent(character.characterId).emit()
+                    },
+                )
+            }
+            repeat(CHARACTER_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
+        }
+    }
+}
+
+/** 竖版角色大图卡片，文字叠放在底部渐变上。 */
+@Composable
+private fun CharacterPortraitCard(
+    modifier: Modifier,
+    character: MainRecentCharacterItem,
+    avatar: ImageBitmap?,
+    onClick: () -> Unit,
+) {
+    Box(
+        modifier = modifier
+            .aspectRatio(3f / 4f)
+            .clip(RoundedCornerShape(20.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .clickable(role = Role.Button, onClick = onClick),
+    ) {
+        if (avatar != null) {
+            Image(
+                bitmap = avatar,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+        } else {
+            Icon(
+                imageVector = Icons.Rounded.Person,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .size(64.dp)
+                    .align(Alignment.Center),
+            )
+        }
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, Color.Black.copy(alpha = 0.85f)),
+                    ),
+                )
+                .padding(start = 12.dp, end = 12.dp, top = 32.dp, bottom = 12.dp),
+        ) {
+            Text(
+                text = character.characterName.ifBlank {
+                    stringResource(R.string.unknown_character)
+                },
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = character.latestTitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = Color.White.copy(alpha = 0.8f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
