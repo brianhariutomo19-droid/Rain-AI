@@ -16,9 +16,9 @@
     <string name="github_repo_label">GitHub リポジトリ</string>
     <string name="visit_repo">表示</string>
     <string name="rate_app">アプリを評価</string>
-    <string name="rate_app_desc">アプリストアで RPClient を評価</string>
+    <string name="rate_app_desc">アプリストアで Rain AI を評価</string>
     <string name="rate_on_google_play">Google Play</string>
-    <string name="rate_card_title">RPClient を気に入っていただけましたか？</string>
+    <string name="rate_card_title">Rain AI を気に入っていただけましたか？</string>
     <string name="rate_card_desc">Google Play で星5つの評価をいただき、今後の継続的なアップデートを応援してください。</string>
     <string name="rate_card_action">評価する</string>
     <string name="feedback_label">フィードバックと提案</string>
@@ -33,7 +33,7 @@
     <string name="open_source_license">オープンソースライセンス</string>
     <string name="open_source_license_desc">自由とオープン · MIT License</string>
     <string name="about_crafted_with_love">ロールプレイヤーとストーリーテラーのために情熱を込めて制作</string>
-    <string name="about_copyright">RPClient · オープンソースソフトウェア</string>
+    <string name="about_copyright">Rain AI · オープンソースソフトウェア</string>
 
     <!-- Main Layout -->
     <string name="home">ホーム</string>
@@ -864,7 +864,7 @@
     <string name="no_matching_characters">一致するキャラクターがありません</string>
     <string name="importing_chat">インポート中…</string>
     <string name="export_chat">現在のチャットをエクスポート</string>
-    <string name="export_chat_desc">JSONL をエクスポート。埋め込み画像は RPClient で復元できます</string>
+    <string name="export_chat_desc">JSONL をエクスポート。埋め込み画像は Rain AI で復元できます</string>
     <string name="exporting_chat">チャットをエクスポート中…</string>
     <string name="export_chat_success">チャットをエクスポートしました</string>
     <string name="export_chat_failed">チャットのエクスポートに失敗しました</string>
@@ -985,7 +985,7 @@
     <string name="story_summary_updated">ストーリー要約を更新しました</string>
     <string name="prompt_source_story_summary">ストーリー要約</string>
     <string name="request_extensions">リクエスト拡張</string>
-    <string name="request_body_patch_description">プロバイダー固有の推論設定を含む追加フィールドを、生成されたリクエスト本文にマージします。RPClient が管理する構造および生成フィールドは保護されます。</string>
+    <string name="request_body_patch_description">プロバイダー固有の推論設定を含む追加フィールドを、生成されたリクエスト本文にマージします。Rain AI が管理する構造および生成フィールドは保護されます。</string>
     <string name="request_body_patch_json">リクエスト本文 Patch JSON</string>
     <string name="edit_request_body_patch">高度な JSON を編集</string>
     <string name="request_body_patch_editor_title">リクエスト本文 Patch を編集</string>
@@ -993,7 +993,7 @@
     <string name="openrouter_preferred_provider">特定の OpenRouter アップストリームプロバイダーを優先</string>
     <string name="openrouter_provider_slug">アップストリームプロバイダー識別子（例：deepinfra）</string>
     <string name="openrouter_allow_fallbacks">アップストリームプロバイダーのフォールバックを許可</string>
-    <string name="openrouter_session_affinity_note">自動モードでは、RPClient は会話ごとに安定した匿名セッション ID を送信してスティッキールーティングを有効にします。優先アップストリームプロバイダーの順序を有効にすると、その設定が優先されます。</string>
+    <string name="openrouter_session_affinity_note">自動モードでは、Rain AI は会話ごとに安定した匿名セッション ID を送信してスティッキールーティングを有効にします。優先アップストリームプロバイダーの順序を有効にすると、その設定が優先されます。</string>
     <string name="add_tag">タグを追加</string>
     <string name="add_keyword">キーワードを追加</string>
     <string name="add_category">カテゴリを追加</string>
@@ -1115,7 +1115,7 @@
     <string name="story_structure_update_failed">ストーリー構成を更新できませんでした</string>
     <string name="no_model_configured">モデル未設定</string>
     <string name="no_model_provider_title">モデル設定が必要です</string>
-    <string name="no_model_provider_desc">RPClient はローカルファーストのクライアントであり、組み込みの AI モデルは含まれていません。チャットを開始するには、モデル設定で API キー（OpenAI、Gemini、Claude、DeepSeek など）を設定して有効にしてください。</string>
+    <string name="no_model_provider_desc">Rain AI はローカルファーストのクライアントであり、組み込みの AI モデルは含まれていません。チャットを開始するには、モデル設定で API キー（OpenAI、Gemini、Claude、DeepSeek など）を設定して有効にしてください。</string>
     <string name="no_model_provider_banner">モデルが設定されていません。タップして API キーを設定してください。</string>
     <string name="go_to_model_settings">設定する</string>
     <string name="prompt_max_history_messages">プロンプトの最大履歴メッセージ数</string>
@@ -1283,14 +1283,14 @@
     <string name="content_search_index_cleaning">索引を削除して容量を解放中…</string>
     <string name="content_search_index_cleanup_failed">削除が完了しませんでした。空き容量を増やすか、他の処理が終わってから再試行してください。検索の高速化は無効のままです。</string>
     <string name="backup_restore_title">バックアップと復元</string>
-    <string name="backup_restore_security_warning">注意：RPClient-Portable-Data.zip は暗号化されていません。API キー、カスタムヘッダー、リクエストログ、私的な会話、添付ファイルが含まれます。この ZIP を入手した人は内容を読めるため、安全に保管してください。</string>
+    <string name="backup_restore_security_warning">注意：RainAI-Portable-Data.zip は暗号化されていません。API キー、カスタムヘッダー、リクエストログ、私的な会話、添付ファイルが含まれます。この ZIP を入手した人は内容を読めるため、安全に保管してください。</string>
     <string name="backup_export_action">ZIP バックアップをエクスポート</string>
     <string name="backup_restore_action">ZIP から復元</string>
     <string name="backup_done">完了</string>
     <string name="backup_working">処理中…</string>
     <string name="backup_export_success">バックアップをエクスポートしました。</string>
-    <string name="backup_restore_success">復元しました。RPClient を再起動しています…</string>
-    <string name="backup_restarting">復元したデータを開くため RPClient を再起動しています…</string>
+    <string name="backup_restore_success">復元しました。Rain AI を再起動しています…</string>
+    <string name="backup_restarting">復元したデータを開くため Rain AI を再起動しています…</string>
     <string name="backup_operation_failed">操作に失敗しました：%1$s</string>
     <string name="backup_restore_confirm_title">現在のアプリデータを置き換えますか？</string>
     <string name="backup_restore_confirm_message">完全復元ではモデル設定と API キー、キャラクター、物語、個別・グループチャット、ワールドブック、正規表現スクリプト、使用量、リクエストログ、設定、添付ファイルをすべて置き換えます。統合は行いません。現在のデータが必要な場合は、先にバックアップしてください。</string>
@@ -1304,16 +1304,16 @@
     <string name="backup_export_title">完全バックアップのエクスポート</string>
     <string name="backup_export_desc">キャラクター、ストーリー、チャット、ワールドブック、モデル設定、API キー、環境設定、添付ファイルなどの全アプリデータを ZIP アーカイブにまとめてエクスポートします。</string>
     <string name="backup_restore_section_title">バックアップから復元</string>
-    <string name="backup_restore_section_desc">以前エクスポートした ZIP バックアップからすべてのアプリデータを復元します。復元を行うと現在のデータがすべて置き換えられ、RPClient が自動的に再起動します。</string>
+    <string name="backup_restore_section_desc">以前エクスポートした ZIP バックアップからすべてのアプリデータを復元します。復元を行うと現在のデータがすべて置き換えられ、Rain AI が自動的に再起動します。</string>
     <string name="backup_security_title">セキュリティとプライバシーについて</string>
     <string name="backup_status_title">現在の状態</string>
     <string name="message_edit_separate_think">思考過程を分離</string>
     <string name="backup_details_title">技術的な詳細</string>
     <string name="backup_details_copy">コピー</string>
     <string name="backup_details_copied">詳細をコピーしました</string>
-    <string name="backup_restore_done">復元が完了しました。下の詳細を確認してから、RPClient を再起動して復元したデータを読み込んでください。</string>
-    <string name="backup_restart_required">データを開き直すには RPClient の再起動が必要です。下の詳細を確認してから再起動してください。</string>
-    <string name="backup_restart_now">RPClient を再起動</string>
+    <string name="backup_restore_done">復元が完了しました。下の詳細を確認してから、Rain AI を再起動して復元したデータを読み込んでください。</string>
+    <string name="backup_restart_required">データを開き直すには Rain AI の再起動が必要です。下の詳細を確認してから再起動してください。</string>
+    <string name="backup_restart_now">Rain AI を再起動</string>
     <string name="provider_system_prompt">モデルのシステムプロンプト</string>
     <string name="provider_system_prompt_description">要約や接続テストを含む、このモデルのすべてのリクエストの先頭に追加されます。チャット、ストーリー、要約の入力トークン予算に含まれます。空欄の場合は追加されません。</string>
     <string name="provider_system_prompt_placeholder">このモデル専用の指示（任意）</string>

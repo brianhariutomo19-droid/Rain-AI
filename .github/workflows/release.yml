@@ -134,8 +134,8 @@ jobs:
             unsigned_apk="$(find app/build/outputs/apk/release -maxdepth 1 -type f -name "*unsigned*.apk" | head -n 1)"
             test -n "$unsigned_apk"
 
-            aligned_apk="$RUNNER_TEMP/RPClient-${APP_VERSION}-aligned.apk"
-            signed_apk="$RUNNER_TEMP/RPClient-${APP_VERSION}.apk"
+            aligned_apk="$RUNNER_TEMP/RainAI-${APP_VERSION}-aligned.apk"
+            signed_apk="$RUNNER_TEMP/RainAI-${APP_VERSION}.apk"
 
             "$build_tools/zipalign" -p -f 4 "$unsigned_apk" "$aligned_apk"
             "$build_tools/apksigner" sign \
@@ -156,13 +156,13 @@ jobs:
         run: |
           mkdir -p release-artifacts
           test -n "$SIGNED_APK"
-          cp "$SIGNED_APK" "release-artifacts/RPClient-${APP_VERSION}.apk"
+          cp "$SIGNED_APK" "release-artifacts/RainAI-${APP_VERSION}.apk"
 
       - name: Upload release artifacts
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
-          name: RPClient-${{ env.APP_VERSION }}
+          name: RainAI-${{ env.APP_VERSION }}
           path: release-artifacts/*
 
       - name: Publish GitHub Release
@@ -170,6 +170,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.RELEASE_TAG }}
-          name: RPClient ${{ env.APP_VERSION }}
+          name: RainAI ${{ env.APP_VERSION }}
           files: release-artifacts/*
           generate_release_notes: true

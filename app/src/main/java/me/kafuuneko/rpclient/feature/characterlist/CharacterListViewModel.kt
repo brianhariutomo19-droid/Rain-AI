@@ -685,7 +685,7 @@ class CharacterListViewModel : CoreViewModelWithEvent<CharacterListUiIntent, Cha
             CharacterListViewEvent.OpenCharacterArchiveExporter(
                 characterIds = characterIds,
                 format = format,
-                fileName = "RPClient-Characters-$timestamp.zip"
+                fileName = "RainAI-Characters-$timestamp.zip"
             ).tryEmit()
             return
         }

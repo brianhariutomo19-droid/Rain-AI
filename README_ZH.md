@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="app/src/main/res/drawable/app_logo.png" alt="RPClient Logo" width="112" />
+  <img src="app/src/main/res/drawable/app_logo.png" alt="Rain AI Logo" width="112" />
 
-  # RPClient
+  # Rain AI
 
   简体中文 | [English](README.md)
 
@@ -9,23 +9,16 @@
 
   支持角色卡、世界书、单人对话、群聊、长期摘要记忆、Prompt 检查与多种 LLM 接口。
 
-  <p>
-    <a href="https://play.google.com/store/apps/details?id=me.kafuuneko.rpclient">
-      <img src="https://play.google.com/intl/en_us/badges/images/generic/zh-cn_badge_web_generic.png" alt="Get it on Google Play" height="70" />
-    </a>
-    <a href="https://f-droid.org/packages/me.kafuuneko.rpclient/">
-      <img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-zh-cn.png" alt="Get it on F-Droid" height="80" />
-    </a>
-  </p>
-
   [项目简介](#项目简介) · [界面展示](#界面展示) · [功能特性](#功能特性) · [快速开始](#快速开始) · [参与贡献](#参与贡献)
 </div>
 
+> 本项目是 [KafuuNeko/RPClient](https://github.com/KafuuNeko/RPClient) 的分支，沿用 MIT 许可证。
+
 ## 项目简介
 
-RPClient 使用 Kotlin 与 Jetpack Compose 编写，在 Android 设备上提供完整、可控的 AI 角色扮演体验。聊天记录、角色、世界书和应用配置默认保存在本地，模型请求则直接发送到用户配置的服务商。
+Rain AI 使用 Kotlin 与 Jetpack Compose 编写，在 Android 设备上提供完整、可控的 AI 角色扮演体验。聊天记录、角色、世界书和应用配置默认保存在本地，模型请求则直接发送到用户配置的服务商。
 
-项目参考了 SillyTavern 的角色卡、世界书、Prompt 和 Regex 脚本生态，并提供相应的导入、导出与兼容能力。RPClient 并非 SillyTavern 的 Android 移植版，两者在部分高级字段和运行行为上仍可能存在差异。
+项目参考了 SillyTavern 的角色卡、世界书、Prompt 和 Regex 脚本生态，并提供相应的导入、导出与兼容能力。Rain AI 并非 SillyTavern 的 Android 移植版，两者在部分高级字段和运行行为上仍可能存在差异。
 
 > [!WARNING]
 > 项目仍在开发中，数据结构、界面和兼容行为可能继续调整。导入重要角色卡、世界书或 Regex 脚本前，建议保留原始文件并定期备份。
@@ -33,12 +26,12 @@ RPClient 使用 Kotlin 与 Jetpack Compose 编写，在 Android 设备上提供�
 ## 界面展示
 
 <p align="center">
-  <img src="metadata/images/home.jpg" alt="RPClient 主页" width="45%" />
-  <img src="metadata/images/chat.jpg" alt="RPClient 聊天页面" width="45%" />
+  <img src="metadata/images/home.jpg" alt="Rain AI 主页" width="45%" />
+  <img src="metadata/images/chat.jpg" alt="Rain AI 聊天页面" width="45%" />
 </p>
 <p align="center">
-  <img src="metadata/images/story.jpg" alt="RPClient 故事创作" width="45%" />
-  <img src="metadata/images/settings.jpg" alt="RPClient 设置页面" width="45%" />
+  <img src="metadata/images/story.jpg" alt="Rain AI 故事创作" width="45%" />
+  <img src="metadata/images/settings.jpg" alt="Rain AI 设置页面" width="45%" />
 </p>
 
 ### 自定义样式
@@ -46,12 +39,12 @@ RPClient 使用 Kotlin 与 Jetpack Compose 编写，在 Android 设备上提供�
 设置自定义背景与半透明样式后的主页、聊天、故事创作和设置页面。
 
 <p align="center">
-  <img src="metadata/images/home-styled.jpg" alt="RPClient 自定义样式主页" width="45%" />
-  <img src="metadata/images/chat-styled.jpg" alt="RPClient 自定义样式聊天页面" width="45%" />
+  <img src="metadata/images/home-styled.jpg" alt="Rain AI 自定义样式主页" width="45%" />
+  <img src="metadata/images/chat-styled.jpg" alt="Rain AI 自定义样式聊天页面" width="45%" />
 </p>
 <p align="center">
-  <img src="metadata/images/story-styled.jpg" alt="RPClient 自定义样式故事创作" width="45%" />
-  <img src="metadata/images/settings-styled.jpg" alt="RPClient 自定义样式设置页面" width="45%" />
+  <img src="metadata/images/story-styled.jpg" alt="Rain AI 自定义样式故事创作" width="45%" />
+  <img src="metadata/images/settings-styled.jpg" alt="Rain AI 自定义样式设置页面" width="45%" />
 </p>
 
 ## 功能特性
@@ -112,7 +105,7 @@ RPClient 使用 Kotlin 与 Jetpack Compose 编写，在 Android 设备上提供�
 
 ## 快速开始
 
-1. 安装并打开 RPClient（可通过 [Google Play](https://play.google.com/store/apps/details?id=me.kafuuneko.rpclient)、[F-Droid](https://f-droid.org/packages/me.kafuuneko.rpclient/) 或 [GitHub Releases](https://github.com/KafuuNeko/RPClient/releases) 获取）。
+1. 安装并打开 Rain AI（暂无发布版本，请从源码构建）。
 2. 进入“设置 > 模型配置”，选择已有模板或新建模型配置。
 3. 填写 API Key、模型名称和服务地址，测试连接后启用该配置。
 4. 创建角色，或导入已有的 JSON/PNG 角色卡。
@@ -123,7 +116,7 @@ API Key 仅保存在应用本地，但会随模型请求发送给所配置的服
 
 ## AI 编码引导
 
-使用 AI 辅助修改代码前，必须先阅读 [doc/coding-guidelines.md](doc/coding-guidelines.md)。该引导已按 RPClient 的 Feature + MVI 结构、Room 数据层、Koin/Kotpref 使用方式，以及角色卡、世界书、Prompt、Regex 脚本、LLM 请求和请求日志等领域规则整理。
+使用 AI 辅助修改代码前，必须先阅读 [doc/coding-guidelines.md](doc/coding-guidelines.md)。该引导已按 Rain AI 的 Feature + MVI 结构、Room 数据层、Koin/Kotpref 使用方式，以及角色卡、世界书、Prompt、Regex 脚本、LLM 请求和请求日志等领域规则整理。
 
 开始编辑前只读取与任务相关的专题文档，完成后运行与改动风险匹配的最小验证。
 
@@ -137,13 +130,8 @@ API Key 仅保存在应用本地，但会随模型请求发送给所配置的服
 
 ## 隐私与免责声明
 
-- RPClient 不提供模型服务，使用模型 API 产生的费用与内容责任由用户自行承担。
+- Rain AI 不提供模型服务，使用模型 API 产生的费用与内容责任由用户自行承担。
 - 请求内容会发送到用户配置的模型服务商，使用前请阅读对应服务的隐私政策。
 - 项目与 SillyTavern、OpenAI、Google、Anthropic、DeepSeek、xAI 及 OpenRouter 均无隶属或官方合作关系。
 - 角色卡、世界书及其他导入内容的版权与使用授权由其提供者和使用者负责。
 
-## 联系方式
-
-- GitHub：[KafuuNeko/RPClient](https://github.com/KafuuNeko/RPClient)
-- Discord：[加入社区](https://discord.gg/4QfZgEvBYV)
-- Email：kafuuneko@gmail.com

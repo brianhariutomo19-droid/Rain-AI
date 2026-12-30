@@ -15,9 +15,9 @@
     <string name="github_repo_label">Repositori GitHub</string>
     <string name="visit_repo">Kunjungi</string>
     <string name="rate_app">Beri Nilai Aplikasi</string>
-    <string name="rate_app_desc">Beri nilai RPClient di toko aplikasi</string>
+    <string name="rate_app_desc">Beri nilai Rain AI di toko aplikasi</string>
     <string name="rate_on_google_play">Google Play</string>
-    <string name="rate_card_title">Menikmati RPClient?</string>
+    <string name="rate_card_title">Menikmati Rain AI?</string>
     <string name="rate_card_desc">Berikan ulasan bintang 5 di Google Play untuk mendukung pembaruan dan pengembangan berkelanjutan kami.</string>
     <string name="rate_card_action">Beri Nilai di Google Play</string>
     <string name="feedback_label">Umpan Balik</string>
@@ -32,7 +32,7 @@
     <string name="open_source_license">Lisensi Sumber Terbuka</string>
     <string name="open_source_license_desc">Gratis &amp; Sumber Terbuka · Di bawah Lisensi MIT</string>
     <string name="about_crafted_with_love">Dibuat dengan penuh semangat untuk para pemain peran &amp; pendongeng</string>
-    <string name="about_copyright">RPClient · Perangkat lunak sumber terbuka</string>
+    <string name="about_copyright">Rain AI · Perangkat lunak sumber terbuka</string>
 
     <!-- Main Layout -->
     <string name="home">Beranda</string>
@@ -628,7 +628,7 @@ Gagal: %2$d</string>
     <string name="request_body_patch_status_default">Struktur permintaan default ({})</string>
     <string name="reset">Atur Ulang</string>
     <string name="reset_to_default">Atur Ulang</string>
-    <string name="request_body_patch_description">Gabungkan bidang tambahan, termasuk pengaturan penalaran bawaan penyedia, ke dalam badan permintaan yang dibuat. RPClient melindungi bidang struktural dan pembuatan yang dikelolanya.</string>
+    <string name="request_body_patch_description">Gabungkan bidang tambahan, termasuk pengaturan penalaran bawaan penyedia, ke dalam badan permintaan yang dibuat. Rain AI melindungi bidang struktural dan pembuatan yang dikelolanya.</string>
     <string name="request_body_patch_json">JSON patch badan permintaan</string>
     <string name="edit_request_body_patch">Edit</string>
     <string name="request_body_patch_editor_title">Edit patch badan permintaan</string>
@@ -636,7 +636,7 @@ Gagal: %2$d</string>
     <string name="openrouter_preferred_provider">Pilih penyedia hulu OpenRouter tertentu</string>
     <string name="openrouter_provider_slug">Slug penyedia hulu (misalnya, deepinfra)</string>
     <string name="openrouter_allow_fallbacks">Izinkan pengalihan cadangan penyedia hulu</string>
-    <string name="openrouter_session_affinity_note">Dalam mode Otomatis, RPClient mengirim ID sesi anonim yang stabil per percakapan untuk perutean lengket. Urutan penyedia hulu pilihan diprioritaskan saat diaktifkan.</string>
+    <string name="openrouter_session_affinity_note">Dalam mode Otomatis, Rain AI mengirim ID sesi anonim yang stabil per percakapan untuk perutean lengket. Urutan penyedia hulu pilihan diprioritaskan saat diaktifkan.</string>
     <string name="save">Simpan</string>
     <string name="model_test">Uji Model</string>
     <string name="send_short_message">Kirim pesan singkat untuk memverifikasi koneksi</string>
@@ -956,7 +956,7 @@ Buka Pengaturan Model untuk memeriksa kunci API, URL dasar, nama model, dan izin
     <string name="no_matching_characters">Tidak ada karakter yang cocok</string>
     <string name="importing_chat">Mengimpor…</string>
     <string name="export_chat">Ekspor obrolan saat ini</string>
-    <string name="export_chat_desc">Ekspor JSONL; gambar tertanam dapat dipulihkan oleh RPClient</string>
+    <string name="export_chat_desc">Ekspor JSONL; gambar tertanam dapat dipulihkan oleh Rain AI</string>
     <string name="exporting_chat">Mengekspor obrolan…</string>
     <string name="export_chat_success">Obrolan berhasil diekspor</string>
     <string name="export_chat_failed">Gagal mengekspor obrolan</string>
@@ -1120,7 +1120,7 @@ Buka Pengaturan Model untuk memeriksa kunci API, URL dasar, nama model, dan izin
     <string name="model_config_delete_failed">Tidak dapat menghapus konfigurasi model</string>
     <string name="no_model_configured">Tidak ada model yang dikonfigurasi</string>
     <string name="no_model_provider_title">Penyedia Model Diperlukan</string>
-    <string name="no_model_provider_desc">RPClient adalah klien yang mengutamakan lokal dan tidak menyediakan model AI bawaan. Silakan konfigurasikan dan aktifkan Kunci API (misalnya OpenAI, Gemini, Claude, DeepSeek) di Pengaturan Model untuk mulai mengobrol.</string>
+    <string name="no_model_provider_desc">Rain AI adalah klien yang mengutamakan lokal dan tidak menyediakan model AI bawaan. Silakan konfigurasikan dan aktifkan Kunci API (misalnya OpenAI, Gemini, Claude, DeepSeek) di Pengaturan Model untuk mulai mengobrol.</string>
     <string name="no_model_provider_banner">Tidak ada model yang dikonfigurasi. Ketuk di sini untuk mengatur kunci API.</string>
     <string name="go_to_model_settings">Konfigurasikan</string>
     <string name="prompt_max_history_messages">Maksimum pesan riwayat prompt</string>
@@ -1288,14 +1288,14 @@ Buka Pengaturan Model untuk memeriksa kunci API, URL dasar, nama model, dan izin
     <string name="content_search_index_cleaning">Menghapus indeks dan mengosongkan ruang…</string>
     <string name="content_search_index_cleanup_failed">Pembersihan belum selesai. Kosongkan ruang atau tunggu tugas lain selesai, lalu coba lagi. Percepatan pencarian tetap nonaktif.</string>
     <string name="backup_restore_title">Pencadangan dan pemulihan</string>
-    <string name="backup_restore_security_warning">Keamanan: RPClient-Portable-Data.zip tidak dienkripsi. Isinya mencakup kunci API, header khusus, log permintaan, percakapan pribadi, dan lampiran. Siapa pun yang memiliki ZIP dapat membaca datanya; simpan dengan aman.</string>
+    <string name="backup_restore_security_warning">Keamanan: RainAI-Portable-Data.zip tidak dienkripsi. Isinya mencakup kunci API, header khusus, log permintaan, percakapan pribadi, dan lampiran. Siapa pun yang memiliki ZIP dapat membaca datanya; simpan dengan aman.</string>
     <string name="backup_export_action">Ekspor cadangan ZIP</string>
     <string name="backup_restore_action">Pulihkan dari ZIP</string>
     <string name="backup_done">Selesai</string>
     <string name="backup_working">Memproses…</string>
     <string name="backup_export_success">Cadangan berhasil diekspor.</string>
-    <string name="backup_restore_success">Cadangan dipulihkan. Memulai ulang RPClient…</string>
-    <string name="backup_restarting">Memulai ulang RPClient untuk membuka data yang dipulihkan…</string>
+    <string name="backup_restore_success">Cadangan dipulihkan. Memulai ulang Rain AI…</string>
+    <string name="backup_restarting">Memulai ulang Rain AI untuk membuka data yang dipulihkan…</string>
     <string name="backup_operation_failed">Operasi gagal: %1$s</string>
     <string name="backup_restore_confirm_title">Ganti data aplikasi saat ini?</string>
     <string name="backup_restore_confirm_message">Pemulihan penuh mengganti penyedia dan kunci API, karakter, cerita, obrolan pribadi dan grup, buku dunia, skrip regex, catatan penggunaan, log permintaan, preferensi, dan lampiran. Data tidak digabungkan. Ekspor cadangan terlebih dahulu jika data saat ini masih diperlukan.</string>
@@ -1309,16 +1309,16 @@ Buka Pengaturan Model untuk memeriksa kunci API, URL dasar, nama model, dan izin
     <string name="backup_export_title">Ekspor Cadangan Lengkap</string>
     <string name="backup_export_desc">Ekspor semua data aplikasi termasuk karakter, cerita, obrolan, buku dunia, konfigurasi model, kunci API, preferensi, dan lampiran ke dalam arsip ZIP.</string>
     <string name="backup_restore_section_title">Pulihkan dari Cadangan</string>
-    <string name="backup_restore_section_desc">Pulihkan semua data aplikasi dari cadangan ZIP yang diekspor sebelumnya. Pemulihan akan menggantikan semua data saat ini dan memulai ulang RPClient.</string>
+    <string name="backup_restore_section_desc">Pulihkan semua data aplikasi dari cadangan ZIP yang diekspor sebelumnya. Pemulihan akan menggantikan semua data saat ini dan memulai ulang Rain AI.</string>
     <string name="backup_security_title">Pemberitahuan Keamanan dan Privasi</string>
     <string name="backup_status_title">Status Saat Ini</string>
     <string name="message_edit_separate_think">Pisahkan penalaran</string>
     <string name="backup_details_title">Detail teknis</string>
     <string name="backup_details_copy">Salin</string>
     <string name="backup_details_copied">Detail disalin</string>
-    <string name="backup_restore_done">Pemulihan selesai. Periksa detail di bawah, lalu mulai ulang RPClient untuk memuat data yang dipulihkan.</string>
-    <string name="backup_restart_required">RPClient harus dimulai ulang untuk membuka kembali datanya. Periksa detail di bawah, lalu mulai ulang.</string>
-    <string name="backup_restart_now">Mulai ulang RPClient</string>
+    <string name="backup_restore_done">Pemulihan selesai. Periksa detail di bawah, lalu mulai ulang Rain AI untuk memuat data yang dipulihkan.</string>
+    <string name="backup_restart_required">Rain AI harus dimulai ulang untuk membuka kembali datanya. Periksa detail di bawah, lalu mulai ulang.</string>
+    <string name="backup_restart_now">Mulai ulang Rain AI</string>
     <string name="provider_system_prompt">Prompt Sistem Model</string>
     <string name="provider_system_prompt_description">Selalu ditempatkan paling awal dalam setiap permintaan dengan model ini, termasuk ringkasan dan uji koneksi. Instruksi ini dihitung dalam anggaran masukan untuk obrolan, cerita, dan ringkasan. Kosongkan untuk menonaktifkan.</string>
     <string name="provider_system_prompt_placeholder">Instruksi opsional untuk model ini</string>

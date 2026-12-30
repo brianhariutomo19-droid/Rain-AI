@@ -16,9 +16,9 @@
     <string name="github_repo_label">GitHub-Repository</string>
     <string name="visit_repo">Besuchen</string>
     <string name="rate_app">App bewerten</string>
-    <string name="rate_app_desc">Bewerte RPClient im App Store</string>
+    <string name="rate_app_desc">Bewerte Rain AI im App Store</string>
     <string name="rate_on_google_play">Google Play</string>
-    <string name="rate_card_title">Gefällt dir RPClient?</string>
+    <string name="rate_card_title">Gefällt dir Rain AI?</string>
     <string name="rate_card_desc">Hinterlasse eine 5-Sterne-Bewertung auf Google Play, um die Weiterentwicklung zu unterstützen.</string>
     <string name="rate_card_action">Jetzt bewerten</string>
     <string name="feedback_label">Feedback</string>
@@ -33,7 +33,7 @@
     <string name="open_source_license">Open-Source-Lizenz</string>
     <string name="open_source_license_desc">Frei &amp; Open-Source · Unter MIT-Lizenz</string>
     <string name="about_crafted_with_love">Mit Leidenschaft für Rollenspieler und Geschichtenerzähler entwickelt</string>
-    <string name="about_copyright">RPClient · Open-Source-Software</string>
+    <string name="about_copyright">Rain AI · Open-Source-Software</string>
 
     <!-- Main Layout -->
     <string name="home">Startseite</string>
@@ -866,7 +866,7 @@
     <string name="no_matching_characters">Keine passenden Charaktere</string>
     <string name="importing_chat">Wird importiert…</string>
     <string name="export_chat">Aktuellen Chat exportieren</string>
-    <string name="export_chat_desc">JSONL exportieren; eingebettete Bilder lassen sich mit RPClient wiederherstellen</string>
+    <string name="export_chat_desc">JSONL exportieren; eingebettete Bilder lassen sich mit Rain AI wiederherstellen</string>
     <string name="exporting_chat">Chat wird exportiert…</string>
     <string name="export_chat_success">Chat exportiert</string>
     <string name="export_chat_failed">Chat konnte nicht exportiert werden</string>
@@ -988,7 +988,7 @@
     <string name="story_summary_updated">Handlungszusammenfassung aktualisiert</string>
     <string name="prompt_source_story_summary">Handlungszusammenfassung</string>
     <string name="request_extensions">Anfrageerweiterungen</string>
-    <string name="request_body_patch_description">Fügt dem erzeugten Anfragekörper zusätzliche Felder einschließlich anbieterspezifischer Denkeinstellungen hinzu. RPClient schützt die von der App verwalteten Struktur- und Generierungsfelder.</string>
+    <string name="request_body_patch_description">Fügt dem erzeugten Anfragekörper zusätzliche Felder einschließlich anbieterspezifischer Denkeinstellungen hinzu. Rain AI schützt die von der App verwalteten Struktur- und Generierungsfelder.</string>
     <string name="request_body_patch_json">JSON-Patch für den Anfragekörper</string>
     <string name="edit_request_body_patch">Erweitertes JSON bearbeiten</string>
     <string name="request_body_patch_editor_title">Anfragekörper-Patch bearbeiten</string>
@@ -996,7 +996,7 @@
     <string name="openrouter_preferred_provider">Bestimmten OpenRouter-Upstream-Anbieter bevorzugen</string>
     <string name="openrouter_provider_slug">Upstream-Anbieter-Slug (zum Beispiel deepinfra)</string>
     <string name="openrouter_allow_fallbacks">Upstream-Anbieter-Fallback erlauben</string>
-    <string name="openrouter_session_affinity_note">Im Auto-Modus sendet RPClient pro Unterhaltung eine stabile anonyme Sitzungs-ID für Sticky Routing. Eine aktivierte Reihenfolge der bevorzugten Upstream-Anbieter hat Vorrang.</string>
+    <string name="openrouter_session_affinity_note">Im Auto-Modus sendet Rain AI pro Unterhaltung eine stabile anonyme Sitzungs-ID für Sticky Routing. Eine aktivierte Reihenfolge der bevorzugten Upstream-Anbieter hat Vorrang.</string>
     <string name="add_tag">Tag hinzufügen</string>
     <string name="add_keyword">Schlüsselwort hinzufügen</string>
     <string name="add_category">Kategorie hinzufügen</string>
@@ -1119,7 +1119,7 @@
     <string name="story_structure_update_failed">Die Story-Struktur konnte nicht aktualisiert werden</string>
     <string name="no_model_configured">Kein Modell konfiguriert</string>
     <string name="no_model_provider_title">Modellkonfiguration erforderlich</string>
-    <string name="no_model_provider_desc">RPClient ist ein lokaler Client und enthält keine integrierten KI-Modelle. Bitte konfiguriere und aktiviere einen API-Schlüssel (z. B. OpenAI, Gemini, Claude, DeepSeek) in den Modelleinstellungen, um zu chatten.</string>
+    <string name="no_model_provider_desc">Rain AI ist ein lokaler Client und enthält keine integrierten KI-Modelle. Bitte konfiguriere und aktiviere einen API-Schlüssel (z. B. OpenAI, Gemini, Claude, DeepSeek) in den Modelleinstellungen, um zu chatten.</string>
     <string name="no_model_provider_banner">Kein Modell konfiguriert. Tippe hier, um einen API-Schlüssel einzurichten.</string>
     <string name="go_to_model_settings">Konfigurieren</string>
     <string name="prompt_max_history_messages">Maximale Prompt-Verlaufsnachrichten</string>
@@ -1287,14 +1287,14 @@
     <string name="content_search_index_cleaning">Index wird gelöscht und Speicherplatz freigegeben…</string>
     <string name="content_search_index_cleanup_failed">Die Bereinigung konnte nicht abgeschlossen werden. Gib Speicherplatz frei oder warte auf andere Aufgaben und versuche es erneut. Die Suchbeschleunigung bleibt deaktiviert.</string>
     <string name="backup_restore_title">Sicherung und Wiederherstellung</string>
-    <string name="backup_restore_security_warning">Sicherheit: RPClient-Portable-Data.zip ist unverschlüsselt. Die Datei enthält API-Schlüssel, eigene Header, Anfrageprotokolle, private Gespräche und Anhänge. Jeder mit dieser ZIP kann die Daten lesen. Bewahren Sie sie sicher auf.</string>
+    <string name="backup_restore_security_warning">Sicherheit: RainAI-Portable-Data.zip ist unverschlüsselt. Die Datei enthält API-Schlüssel, eigene Header, Anfrageprotokolle, private Gespräche und Anhänge. Jeder mit dieser ZIP kann die Daten lesen. Bewahren Sie sie sicher auf.</string>
     <string name="backup_export_action">ZIP-Sicherung exportieren</string>
     <string name="backup_restore_action">Aus ZIP wiederherstellen</string>
     <string name="backup_done">Fertig</string>
     <string name="backup_working">Wird verarbeitet…</string>
     <string name="backup_export_success">Sicherung erfolgreich exportiert.</string>
-    <string name="backup_restore_success">Sicherung wiederhergestellt. RPClient wird neu gestartet…</string>
-    <string name="backup_restarting">RPClient wird zum Laden der wiederhergestellten Daten neu gestartet…</string>
+    <string name="backup_restore_success">Sicherung wiederhergestellt. Rain AI wird neu gestartet…</string>
+    <string name="backup_restarting">Rain AI wird zum Laden der wiederhergestellten Daten neu gestartet…</string>
     <string name="backup_operation_failed">Vorgang fehlgeschlagen: %1$s</string>
     <string name="backup_restore_confirm_title">Aktuelle App-Daten ersetzen?</string>
     <string name="backup_restore_confirm_message">Die vollständige Wiederherstellung ersetzt Anbieter und API-Schlüssel, Charaktere, Geschichten, Einzel- und Gruppenchats, Weltbücher, Regex-Skripte, Nutzungs- und Anfrageprotokolle, Einstellungen und Anhänge. Es wird nichts zusammengeführt. Sichern Sie zuerst Ihre aktuellen Daten, falls Sie sie später benötigen.</string>
@@ -1308,16 +1308,16 @@
     <string name="backup_export_title">Vollständiges Backup exportieren</string>
     <string name="backup_export_desc">Exportieren Sie alle App-Daten einschließlich Charaktere, Geschichten, Chats, Weltenbücher, Modellanbieter, API-Schlüssel, Einstellungen und Anhänge in ein ZIP-Archiv.</string>
     <string name="backup_restore_section_title">Aus Backup wiederherstellen</string>
-    <string name="backup_restore_section_desc">Stellen Sie alle App-Daten aus einem zuvor exportierten ZIP-Backup wieder her. Das Wiederherstellen überschreibt alle vorhandenen Daten und startet RPClient neu.</string>
+    <string name="backup_restore_section_desc">Stellen Sie alle App-Daten aus einem zuvor exportierten ZIP-Backup wieder her. Das Wiederherstellen überschreibt alle vorhandenen Daten und startet Rain AI neu.</string>
     <string name="backup_security_title">Sicherheits- und Datenschutzhinweis</string>
     <string name="backup_status_title">Aktueller Status</string>
     <string name="message_edit_separate_think">Denkprozess trennen</string>
     <string name="backup_details_title">Technische Details</string>
     <string name="backup_details_copy">Kopieren</string>
     <string name="backup_details_copied">Details kopiert</string>
-    <string name="backup_restore_done">Wiederherstellung abgeschlossen. Prüfe die Details unten und starte RPClient neu, um die wiederhergestellten Daten zu laden.</string>
-    <string name="backup_restart_required">RPClient muss neu starten, um seine Daten wieder zu öffnen. Prüfe die Details unten und starte dann neu.</string>
-    <string name="backup_restart_now">RPClient neu starten</string>
+    <string name="backup_restore_done">Wiederherstellung abgeschlossen. Prüfe die Details unten und starte Rain AI neu, um die wiederhergestellten Daten zu laden.</string>
+    <string name="backup_restart_required">Rain AI muss neu starten, um seine Daten wieder zu öffnen. Prüfe die Details unten und starte dann neu.</string>
+    <string name="backup_restart_now">Rain AI neu starten</string>
     <string name="provider_system_prompt">System-Prompt des Modells</string>
     <string name="provider_system_prompt_description">Steht bei jeder Anfrage mit diesem Modell an erster Stelle, auch bei Zusammenfassungen und Verbindungstests. Die Anweisungen werden beim Eingabebudget für Chats, Geschichten und Zusammenfassungen berücksichtigt. Zum Deaktivieren leer lassen.</string>
     <string name="provider_system_prompt_placeholder">Optionale Anweisungen für dieses Modell</string>

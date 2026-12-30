@@ -50,7 +50,7 @@ class BackupRestoreActivity : CoreActivityWithEvent() {
     override suspend fun onReceivedViewEvent(viewEvent: IViewEvent) {
         // 文件选择和剪贴板都属于宿主能力，只消费 ViewModel 发出的事件。
         when (viewEvent) {
-            BackupRestoreViewEvent.CreateArchive -> mExportLauncher.launch("RPClient-Portable-Data.zip")
+            BackupRestoreViewEvent.CreateArchive -> mExportLauncher.launch("RainAI-Portable-Data.zip")
             BackupRestoreViewEvent.OpenArchive -> mImportLauncher.launch(
                 input = arrayOf(
                     "application/zip",

@@ -15,13 +15,13 @@
     <string name="github_repo_label">Dépôt GitHub</string>
     <string name="visit_repo">Visiter</string>
     <string name="rate_app">Évaluer l\'application</string>
-    <string name="rate_app_desc">Évaluez RPClient sur le store d\'applications</string>
+    <string name="rate_app_desc">Évaluez Rain AI sur le store d\'applications</string>
     <string name="rate_on_google_play">Google Play</string>
-    <string name="rate_card_title">Vous appréciez RPClient ?</string>
+    <string name="rate_card_title">Vous appréciez Rain AI ?</string>
     <string name="rate_card_desc">Laissez un avis 5 étoiles sur Google Play pour soutenir notre développement continu.</string>
     <string name="rate_card_action">Laisser un avis</string>
     <string name="feedback_label">Retours et suggestions</string>
-    <string name="feedback_desc">Signalez des bugs ou proposez des améliorations pour faire grandir RPClient</string>
+    <string name="feedback_desc">Signalez des bugs ou proposez des améliorations pour faire grandir Rain AI</string>
     <string name="feedback_github_issues">GitHub Issues</string>
     <string name="about_discord_community">Communauté Discord</string>
     <string name="about_discord_desc">Discutez avec les autres utilisateurs et partagez vos avis</string>
@@ -32,7 +32,7 @@
     <string name="open_source_license">Licence open source</string>
     <string name="open_source_license_desc">Libre et ouvert · Sous licence MIT</string>
     <string name="about_crafted_with_love">Conçu avec passion pour les rôlistes et les conteurs</string>
-    <string name="about_copyright">RPClient · Logiciel open source</string>
+    <string name="about_copyright">Rain AI · Logiciel open source</string>
 
     <!-- Main Layout -->
     <string name="home">Accueil</string>
@@ -867,7 +867,7 @@
     <string name="no_matching_characters">Aucun personnage correspondant</string>
     <string name="importing_chat">Importation…</string>
     <string name="export_chat">Exporter la discussion actuelle</string>
-    <string name="export_chat_desc">Exporter en JSONL ; RPClient peut restaurer les images intégrées</string>
+    <string name="export_chat_desc">Exporter en JSONL ; Rain AI peut restaurer les images intégrées</string>
     <string name="exporting_chat">Exportation de la discussion…</string>
     <string name="export_chat_success">Discussion exportée</string>
     <string name="export_chat_failed">Échec de l\'exportation de la discussion</string>
@@ -988,7 +988,7 @@
     <string name="story_summary_updated">Résumé de l’histoire mis à jour</string>
     <string name="prompt_source_story_summary">Résumé de l’histoire</string>
     <string name="request_extensions">Extensions de requête</string>
-    <string name="request_body_patch_description">Fusionne des champs supplémentaires, y compris les réglages de raisonnement propres au fournisseur, dans le corps de requête généré. RPClient protège les champs de structure et de génération gérés par l’application.</string>
+    <string name="request_body_patch_description">Fusionne des champs supplémentaires, y compris les réglages de raisonnement propres au fournisseur, dans le corps de requête généré. Rain AI protège les champs de structure et de génération gérés par l’application.</string>
     <string name="request_body_patch_json">Patch JSON du corps de requête</string>
     <string name="edit_request_body_patch">Modifier le JSON avancé</string>
     <string name="request_body_patch_editor_title">Modifier le patch du corps de requête</string>
@@ -996,7 +996,7 @@
     <string name="openrouter_preferred_provider">Préférer un fournisseur en amont OpenRouter précis</string>
     <string name="openrouter_provider_slug">Identifiant du fournisseur en amont (par exemple deepinfra)</string>
     <string name="openrouter_allow_fallbacks">Autoriser un fournisseur en amont de secours</string>
-    <string name="openrouter_session_affinity_note">En mode Auto, RPClient envoie un ID de session anonyme stable par conversation pour le routage persistant. L’ordre préféré des fournisseurs en amont est prioritaire lorsqu’il est activé.</string>
+    <string name="openrouter_session_affinity_note">En mode Auto, Rain AI envoie un ID de session anonyme stable par conversation pour le routage persistant. L’ordre préféré des fournisseurs en amont est prioritaire lorsqu’il est activé.</string>
     <string name="add_tag">Ajouter une étiquette</string>
     <string name="add_keyword">Ajouter un mot-clé</string>
     <string name="add_category">Ajouter une catégorie</string>
@@ -1120,7 +1120,7 @@
     <string name="story_structure_update_failed">Impossible de modifier la structure de l’histoire</string>
     <string name="no_model_configured">Aucun modèle configuré</string>
     <string name="no_model_provider_title">Configuration de modèle requise</string>
-    <string name="no_model_provider_desc">RPClient est un client local et n’intègre pas de modèle IA. Veuillez configurer et activer une clé API (ex. OpenAI, Gemini, Claude, DeepSeek) dans les paramètres de modèle pour commencer à discuter.</string>
+    <string name="no_model_provider_desc">Rain AI est un client local et n’intègre pas de modèle IA. Veuillez configurer et activer une clé API (ex. OpenAI, Gemini, Claude, DeepSeek) dans les paramètres de modèle pour commencer à discuter.</string>
     <string name="no_model_provider_banner">Aucun modèle configuré. Appuyez ici pour configurer une clé API.</string>
     <string name="go_to_model_settings">Configurer</string>
     <string name="prompt_max_history_messages">Maximum de messages d’historique du prompt</string>
@@ -1288,14 +1288,14 @@
     <string name="content_search_index_cleaning">Suppression de l’index et libération de la place…</string>
     <string name="content_search_index_cleanup_failed">Le nettoyage a échoué. Libérez de la place ou attendez la fin des autres tâches, puis réessayez. La recherche accélérée reste désactivée.</string>
     <string name="backup_restore_title">Sauvegarde et restauration</string>
-    <string name="backup_restore_security_warning">Sécurité : RPClient-Portable-Data.zip est non chiffré. Il contient des clés API, des en-têtes personnalisés, des journaux de requêtes, des conversations privées et des pièces jointes. Toute personne possédant le ZIP peut lire ces données ; conservez-le en sécurité.</string>
+    <string name="backup_restore_security_warning">Sécurité : RainAI-Portable-Data.zip est non chiffré. Il contient des clés API, des en-têtes personnalisés, des journaux de requêtes, des conversations privées et des pièces jointes. Toute personne possédant le ZIP peut lire ces données ; conservez-le en sécurité.</string>
     <string name="backup_export_action">Exporter une sauvegarde ZIP</string>
     <string name="backup_restore_action">Restaurer depuis un ZIP</string>
     <string name="backup_done">Terminé</string>
     <string name="backup_working">Traitement…</string>
     <string name="backup_export_success">Sauvegarde exportée.</string>
-    <string name="backup_restore_success">Sauvegarde restaurée. Redémarrage de RPClient…</string>
-    <string name="backup_restarting">Redémarrage de RPClient pour ouvrir les données restaurées…</string>
+    <string name="backup_restore_success">Sauvegarde restaurée. Redémarrage de Rain AI…</string>
+    <string name="backup_restarting">Redémarrage de Rain AI pour ouvrir les données restaurées…</string>
     <string name="backup_operation_failed">Échec de l’opération : %1$s</string>
     <string name="backup_restore_confirm_title">Remplacer les données actuelles ?</string>
     <string name="backup_restore_confirm_message">La restauration complète remplace fournisseurs et clés API, personnages, histoires, discussions individuelles et de groupe, livres de monde, scripts regex, journaux d’utilisation et de requêtes, préférences et pièces jointes. Aucune fusion ne sera effectuée. Exportez une sauvegarde si vous souhaitez conserver les données actuelles.</string>
@@ -1309,16 +1309,16 @@
     <string name="backup_export_title">Exporter une sauvegarde complète</string>
     <string name="backup_export_desc">Exportez toutes les données de l\'application, y compris les personnages, histoires, discussions, livres d\'univers, configurations de modèles, clés API, préférences et pièces jointes dans une archive ZIP.</string>
     <string name="backup_restore_section_title">Restaurer depuis une sauvegarde</string>
-    <string name="backup_restore_section_desc">Restaurez toutes les données de l\'application à partir d\'une sauvegarde ZIP précédemment exportée. La restauration remplacera toutes les données actuelles et redémarrera RPClient.</string>
+    <string name="backup_restore_section_desc">Restaurez toutes les données de l\'application à partir d\'une sauvegarde ZIP précédemment exportée. La restauration remplacera toutes les données actuelles et redémarrera Rain AI.</string>
     <string name="backup_security_title">Avis de sécurité et de confidentialité</string>
     <string name="backup_status_title">État actuel</string>
     <string name="message_edit_separate_think">Séparer le raisonnement</string>
     <string name="backup_details_title">Détails techniques</string>
     <string name="backup_details_copy">Copier</string>
     <string name="backup_details_copied">Détails copiés</string>
-    <string name="backup_restore_done">Restauration terminée. Consultez les détails ci-dessous, puis redémarrez RPClient pour charger les données restaurées.</string>
-    <string name="backup_restart_required">RPClient doit redémarrer pour rouvrir ses données. Consultez les détails ci-dessous, puis redémarrez.</string>
-    <string name="backup_restart_now">Redémarrer RPClient</string>
+    <string name="backup_restore_done">Restauration terminée. Consultez les détails ci-dessous, puis redémarrez Rain AI pour charger les données restaurées.</string>
+    <string name="backup_restart_required">Rain AI doit redémarrer pour rouvrir ses données. Consultez les détails ci-dessous, puis redémarrez.</string>
+    <string name="backup_restart_now">Redémarrer Rain AI</string>
     <string name="provider_system_prompt">Prompt système du modèle</string>
     <string name="provider_system_prompt_description">Toujours placé en premier dans chaque requête avec ce modèle, y compris les résumés et les tests de connexion. Ces instructions sont comptabilisées dans le budget d’entrée des discussions, des histoires et des résumés. Laissez vide pour désactiver.</string>
     <string name="provider_system_prompt_placeholder">Instructions facultatives pour ce modèle</string>

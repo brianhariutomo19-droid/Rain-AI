@@ -15,9 +15,9 @@
     <string name="github_repo_label">开源仓库</string>
     <string name="visit_repo">前往查看</string>
     <string name="rate_app">应用评分</string>
-    <string name="rate_app_desc">在应用商店为 RPClient 评分</string>
+    <string name="rate_app_desc">在应用商店为 Rain AI 评分</string>
     <string name="rate_on_google_play">Google Play</string>
-    <string name="rate_card_title">喜欢 RPClient 吗？</string>
+    <string name="rate_card_title">喜欢 Rain AI 吗？</string>
     <string name="rate_card_desc">欢迎前往 Google Play 为我们留下五星好评，支持我们的持续更新与维护。</string>
     <string name="rate_card_action">前往评分</string>
     <string name="feedback_label">问题反馈</string>
@@ -32,7 +32,7 @@
     <string name="open_source_license">开源协议</string>
     <string name="open_source_license_desc">自由与开放 · 基于 MIT License</string>
     <string name="about_crafted_with_love">为角色扮演与故事创作者精心打造</string>
-    <string name="about_copyright">RPClient · 基于开源协议发布</string>
+    <string name="about_copyright">Rain AI · 基于开源协议发布</string>
 
     <!-- Main Layout -->
     <string name="home">首页</string>
@@ -940,7 +940,7 @@
     <string name="no_matching_characters">没有匹配的角色</string>
     <string name="importing_chat">正在导入…</string>
     <string name="export_chat">导出当前对话</string>
-    <string name="export_chat_desc">导出 JSONL，内嵌图片可由 RPClient 恢复</string>
+    <string name="export_chat_desc">导出 JSONL，内嵌图片可由 Rain AI 恢复</string>
     <string name="exporting_chat">正在导出对话…</string>
     <string name="export_chat_success">对话已导出</string>
     <string name="export_chat_failed">导出对话失败</string>
@@ -1090,7 +1090,7 @@
     <string name="request_body_patch_status_default">使用默认请求体结构 ({})</string>
     <string name="reset">重置</string>
     <string name="reset_to_default">重置</string>
-    <string name="request_body_patch_description">将额外字段（包括供应商原生思考配置）合并到生成的请求体中。RPClient 会保护由应用维护的结构和生成参数。</string>
+    <string name="request_body_patch_description">将额外字段（包括供应商原生思考配置）合并到生成的请求体中。Rain AI 会保护由应用维护的结构和生成参数。</string>
     <string name="request_body_patch_json">请求体 Patch JSON</string>
     <string name="edit_request_body_patch">编辑</string>
     <string name="request_body_patch_editor_title">编辑请求体 Patch</string>
@@ -1098,7 +1098,7 @@
     <string name="openrouter_preferred_provider">首选指定的 OpenRouter 上游供应商</string>
     <string name="openrouter_provider_slug">上游供应商标识（例如 deepinfra）</string>
     <string name="openrouter_allow_fallbacks">允许上游供应商回退</string>
-    <string name="openrouter_session_affinity_note">自动模式下，RPClient 会为每个对话发送稳定的匿名会话 ID 以启用粘性路由；启用首选上游供应商后，其顺序设置优先。</string>
+    <string name="openrouter_session_affinity_note">自动模式下，Rain AI 会为每个对话发送稳定的匿名会话 ID 以启用粘性路由；启用首选上游供应商后，其顺序设置优先。</string>
     <string name="generation_error_character_provider_unavailable">绑定到此角色的模型配置已停用或不存在。</string>
     <string name="generation_error_character_provider_unavailable_named">绑定到此角色的“%1$s”模型配置已停用。</string>
     <string name="generation_error_summary_provider_unavailable">所选摘要模型配置已停用或不存在。</string>
@@ -1118,7 +1118,7 @@
     <string name="model_config_delete_failed">无法删除模型配置</string>
     <string name="no_model_configured">未配置模型</string>
     <string name="no_model_provider_title">需要配置模型服务</string>
-    <string name="no_model_provider_desc">RPClient 是本地客户端工具，不包含内置模型服务。请先在“模型配置”中添加并启用您的 API Key（如 OpenAI、Gemini、Claude、DeepSeek 等）即可开始对话。</string>
+    <string name="no_model_provider_desc">Rain AI 是本地客户端工具，不包含内置模型服务。请先在“模型配置”中添加并启用您的 API Key（如 OpenAI、Gemini、Claude、DeepSeek 等）即可开始对话。</string>
     <string name="no_model_provider_banner">尚未配置模型服务，点击前往配置 API Key</string>
     <string name="go_to_model_settings">前往配置</string>
     <string name="image_input_capability">图片输入</string>
@@ -1284,14 +1284,14 @@
     <string name="content_search_index_cleaning">正在清除索引并回收空间…</string>
     <string name="content_search_index_cleanup_failed">清理未完成。请释放部分存储空间或等待其他任务结束后重试。搜索加速保持关闭。</string>
     <string name="backup_restore_title">备份与恢复</string>
-    <string name="backup_restore_security_warning">安全提示：RPClient-Portable-Data.zip 未加密，包含 API 密钥、自定义请求头、请求日志、私密对话和附件。任何获得此文件的人都可以读取其中的数据，请妥善保管。</string>
+    <string name="backup_restore_security_warning">安全提示：RainAI-Portable-Data.zip 未加密，包含 API 密钥、自定义请求头、请求日志、私密对话和附件。任何获得此文件的人都可以读取其中的数据，请妥善保管。</string>
     <string name="backup_export_action">导出 ZIP 备份</string>
     <string name="backup_restore_action">从 ZIP 恢复</string>
     <string name="backup_done">完成</string>
     <string name="backup_working">处理中…</string>
     <string name="backup_export_success">备份导出成功。</string>
-    <string name="backup_restore_success">备份已恢复，正在重启 RPClient…</string>
-    <string name="backup_restarting">正在重启 RPClient 以载入恢复的数据…</string>
+    <string name="backup_restore_success">备份已恢复，正在重启 Rain AI…</string>
+    <string name="backup_restarting">正在重启 Rain AI 以载入恢复的数据…</string>
     <string name="backup_operation_failed">操作失败：%1$s</string>
     <string name="backup_restore_confirm_title">替换当前应用数据？</string>
     <string name="backup_restore_confirm_message">完整恢复将替换当前所有应用数据，包括模型配置与 API 密钥、角色、故事、单聊、群聊、世界书、正则脚本、用量记录、请求日志、偏好设置和附件，不会合并数据。如需保留当前数据，请先导出备份。</string>
@@ -1305,16 +1305,16 @@
     <string name="backup_export_title">导出完整备份</string>
     <string name="backup_export_desc">将角色卡、故事、会话、世界书、模型配置、API 密钥、偏好设置和附件等全部应用数据打包导出为 ZIP 归档。</string>
     <string name="backup_restore_section_title">从备份文件恢复</string>
-    <string name="backup_restore_section_desc">从此前导出的 ZIP 备份文件中恢复数据。恢复将完全覆盖现有数据并自动重启 RPClient。</string>
+    <string name="backup_restore_section_desc">从此前导出的 ZIP 备份文件中恢复数据。恢复将完全覆盖现有数据并自动重启 Rain AI。</string>
     <string name="backup_security_title">安全与隐私说明</string>
     <string name="backup_status_title">当前状态</string>
     <string name="message_edit_separate_think">分离思考链</string>
     <string name="backup_details_title">技术详情</string>
     <string name="backup_details_copy">复制</string>
     <string name="backup_details_copied">详情已复制</string>
-    <string name="backup_restore_done">恢复完成。请查看下方详情，然后重启 RPClient 以载入恢复的数据。</string>
-    <string name="backup_restart_required">RPClient 需要重启才能重新打开数据。请查看下方详情，然后重启。</string>
-    <string name="backup_restart_now">重启 RPClient</string>
+    <string name="backup_restore_done">恢复完成。请查看下方详情，然后重启 Rain AI 以载入恢复的数据。</string>
+    <string name="backup_restart_required">Rain AI 需要重启才能重新打开数据。请查看下方详情，然后重启。</string>
+    <string name="backup_restart_now">重启 Rain AI</string>
     <string name="provider_system_prompt">模型 System Prompt</string>
     <string name="provider_system_prompt_description">使用此模型的每次请求都会置顶添加，包括摘要与连接测试。单聊、群聊、故事和摘要的输入预算会计入这段指令。留空则不添加。</string>
     <string name="provider_system_prompt_placeholder">输入此模型专用的系统指令（可选）</string>
@@ -1557,7 +1557,7 @@
     <string name="prompt_inspector_empty_content">（无文本内容）</string>
     <!-- Privacy & Local Data Notice -->
     <string name="privacy_notice_title">隐私与数据声明</string>
-    <string name="privacy_notice_subtitle">RPClient 为开源本地客户端，请了解数据处理方式。</string>
+    <string name="privacy_notice_subtitle">Rain AI 为开源本地客户端，请了解数据处理方式。</string>
     <string name="privacy_notice_local_title">本地存储 · 无账号</string>
     <string name="privacy_notice_local_desc">无服务器、无账号且零遥测。所有数据仅保存在本机，清除应用数据或卸载即可彻底删除。</string>
     <string name="privacy_notice_provider_title">直连第三方模型服务</string>

@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="app/src/main/res/drawable/app_logo.png" alt="RPClient Logo" width="112" />
+  <img src="app/src/main/res/drawable/app_logo.png" alt="Rain AI Logo" width="112" />
 
-  # RPClient
+  # Rain AI
 
   [简体中文](README_ZH.md) | English
 
@@ -9,23 +9,16 @@
 
   Supports character cards, lorebooks, one-on-one chats, group chats, long-term summary memory, prompt inspection, and multiple LLM APIs.
 
-  <p>
-    <a href="https://play.google.com/store/apps/details?id=me.kafuuneko.rpclient">
-      <img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png" alt="Get it on Google Play" height="80" />
-    </a>
-    <a href="https://f-droid.org/packages/me.kafuuneko.rpclient/">
-      <img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80" />
-    </a>
-  </p>
-
   [Overview](#overview) · [Screenshots](#screenshots) · [Features](#features) · [Quick Start](#quick-start) · [Contributing](#contributing)
 </div>
 
+> Rain AI is a fork of [RPClient](https://github.com/KafuuNeko/RPClient) by KafuuNeko, used under the MIT License.
+
 ## Overview
 
-RPClient is built with Kotlin and Jetpack Compose to provide a complete and controllable AI role-playing experience on Android devices. Chat histories, characters, lorebooks, and app settings are stored locally by default, while model requests are sent directly to the model service selected by the user.
+Rain AI is built with Kotlin and Jetpack Compose to provide a complete and controllable AI role-playing experience on Android devices. Chat histories, characters, lorebooks, and app settings are stored locally by default, while model requests are sent directly to the model service selected by the user.
 
-The project draws on SillyTavern's ecosystem for character cards, lorebooks, prompts, and Regex scripts, and provides corresponding import, export, and compatibility features. RPClient is not an Android port of SillyTavern, and some advanced fields and runtime behaviors may differ.
+The project draws on SillyTavern's ecosystem for character cards, lorebooks, prompts, and Regex scripts, and provides corresponding import, export, and compatibility features. Rain AI is not an Android port of SillyTavern, and some advanced fields and runtime behaviors may differ.
 
 > [!WARNING]
 > This project is still under development. Data structures, the user interface, and compatibility behavior may continue to change. Keep the original files when importing important character cards, lorebooks, or Regex scripts, and back up your data regularly.
@@ -33,12 +26,12 @@ The project draws on SillyTavern's ecosystem for character cards, lorebooks, pro
 ## Screenshots
 
 <p align="center">
-  <img src="metadata/images/home.jpg" alt="RPClient home screen" width="45%" />
-  <img src="metadata/images/chat.jpg" alt="RPClient chat screen" width="45%" />
+  <img src="metadata/images/home.jpg" alt="Rain AI home screen" width="45%" />
+  <img src="metadata/images/chat.jpg" alt="Rain AI chat screen" width="45%" />
 </p>
 <p align="center">
-  <img src="metadata/images/story.jpg" alt="RPClient story editor screen" width="45%" />
-  <img src="metadata/images/settings.jpg" alt="RPClient settings screen" width="45%" />
+  <img src="metadata/images/story.jpg" alt="Rain AI story editor screen" width="45%" />
+  <img src="metadata/images/settings.jpg" alt="Rain AI settings screen" width="45%" />
 </p>
 
 ### Custom Appearance
@@ -46,12 +39,12 @@ The project draws on SillyTavern's ecosystem for character cards, lorebooks, pro
 Home, chat, story editor, and settings screens with a custom background and translucent styling.
 
 <p align="center">
-  <img src="metadata/images/home-styled.jpg" alt="RPClient home screen with custom styling" width="45%" />
-  <img src="metadata/images/chat-styled.jpg" alt="RPClient chat screen with custom styling" width="45%" />
+  <img src="metadata/images/home-styled.jpg" alt="Rain AI home screen with custom styling" width="45%" />
+  <img src="metadata/images/chat-styled.jpg" alt="Rain AI chat screen with custom styling" width="45%" />
 </p>
 <p align="center">
-  <img src="metadata/images/story-styled.jpg" alt="RPClient story editor screen with custom styling" width="45%" />
-  <img src="metadata/images/settings-styled.jpg" alt="RPClient settings screen with custom styling" width="45%" />
+  <img src="metadata/images/story-styled.jpg" alt="Rain AI story editor screen with custom styling" width="45%" />
+  <img src="metadata/images/settings-styled.jpg" alt="Rain AI settings screen with custom styling" width="45%" />
 </p>
 
 ## Features
@@ -112,7 +105,7 @@ Home, chat, story editor, and settings screens with a custom background and tran
 
 ## Quick Start
 
-1. Install and open RPClient (available on [Google Play](https://play.google.com/store/apps/details?id=me.kafuuneko.rpclient), [F-Droid](https://f-droid.org/packages/me.kafuuneko.rpclient/), or [GitHub Releases](https://github.com/KafuuNeko/RPClient/releases)).
+1. Install and open Rain AI (build it from source; no release yet).
 2. Go to "Settings > Model Configurations" and select an existing template or create a new configuration.
 3. Enter the API key, model name, and service URL. Test the connection, then enable the configuration.
 4. Create a character or import an existing JSON/PNG character card.
@@ -123,7 +116,7 @@ API keys are stored only on the device, but they are sent to the configured mode
 
 ## AI Coding Guide
 
-AI-assisted changes must start from [doc/coding-guidelines.md](doc/coding-guidelines.md). The guide is tailored for RPClient's Feature + MVI structure, Room data layer, Koin/Kotpref usage, and domain rules for character cards, lorebooks, prompts, Regex scripts, LLM requests, and request logs.
+AI-assisted changes must start from [doc/coding-guidelines.md](doc/coding-guidelines.md). The guide is tailored for Rain AI's Feature + MVI structure, Room data layer, Koin/Kotpref usage, and domain rules for character cards, lorebooks, prompts, Regex scripts, LLM requests, and request logs.
 
 Read only the relevant topic guides for the task before editing code, then run the smallest verification that matches the risk of the change.
 
@@ -137,14 +130,9 @@ When reporting compatibility issues, include sanitized character cards, lorebook
 
 ## Privacy and Disclaimer
 
-- RPClient does not provide model services. Users are responsible for API usage fees and generated content.
+- Rain AI does not provide model services. Users are responsible for API usage fees and generated content.
 - Request content is sent to the model service selected by the user. Review the service provider's privacy policy before use.
 - Token usage statistics are stored locally as metadata and may be estimated; they are not billing statements and do not contain request or response bodies.
 - This project is not affiliated with or officially partnered with SillyTavern, OpenAI, Google, Anthropic, DeepSeek, xAI, or OpenRouter.
 - Copyright and usage permissions for character cards, lorebooks, and other imported content are the responsibility of their providers and users.
 
-## Contact
-
-- GitHub: [KafuuNeko/RPClient](https://github.com/KafuuNeko/RPClient)
-- Discord: [Join the community](https://discord.gg/4QfZgEvBYV)
-- Email: kafuuneko@gmail.com

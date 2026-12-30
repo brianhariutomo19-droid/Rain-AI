@@ -7,10 +7,6 @@ plugins {
 fun propertyOrEnv(name: String): String? =
     providers.gradleProperty(name).orElse(providers.environmentVariable(name)).orNull
 
-val isForkRelease = providers.gradleProperty("rpclientFork")
-    .map { it.toBoolean() }
-    .getOrElse(false)
-
 val releaseStoreFile = propertyOrEnv("RELEASE_STORE_FILE")
 val releaseStorePassword = propertyOrEnv("RELEASE_STORE_PASSWORD")
 val releaseKeyAlias = propertyOrEnv("RELEASE_KEY_ALIAS")
@@ -27,8 +23,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId =
-            if (isForkRelease) "me.kafuuneko.rpclient.third" else "me.kafuuneko.rpclient"
+        applicationId = "io.github.brianhariutomo19.rainai"
 
         minSdk = 26
         targetSdk = 37

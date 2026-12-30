@@ -15,13 +15,13 @@
     <string name="github_repo_label">Репозиторий GitHub</string>
     <string name="visit_repo">Перейти</string>
     <string name="rate_app">Оценить приложение</string>
-    <string name="rate_app_desc">Оценить RPClient в магазине приложений</string>
+    <string name="rate_app_desc">Оценить Rain AI в магазине приложений</string>
     <string name="rate_on_google_play">Google Play</string>
-    <string name="rate_card_title">Нравится RPClient?</string>
+    <string name="rate_card_title">Нравится Rain AI?</string>
     <string name="rate_card_desc">Оставьте отзыв с 5 звездами в Google Play, чтобы поддержать дальнейшие обновления и разработку.</string>
     <string name="rate_card_action">Оценить</string>
     <string name="feedback_label">Отзывы и предложения</string>
-    <string name="feedback_desc">Сообщайте об ошибках или предлагайте идеи для улучшения RPClient</string>
+    <string name="feedback_desc">Сообщайте об ошибках или предлагайте идеи для улучшения Rain AI</string>
     <string name="feedback_github_issues">GitHub Issues</string>
     <string name="about_discord_community">Сообщество Discord</string>
     <string name="about_discord_desc">Общайтесь с другими пользователями и делитесь отзывами</string>
@@ -32,7 +32,7 @@
     <string name="open_source_license">Лицензия открытого ПО</string>
     <string name="open_source_license_desc">Свободно и открыто · Лицензия MIT</string>
     <string name="about_crafted_with_love">Создано с заботой для ролевиков и рассказчиков</string>
-    <string name="about_copyright">RPClient · Открытое программное обеспечение</string>
+    <string name="about_copyright">Rain AI · Открытое программное обеспечение</string>
 
     <!-- Main Layout -->
     <string name="home">Главная</string>
@@ -869,7 +869,7 @@
     <string name="no_matching_characters">Подходящие персонажи не найдены</string>
     <string name="importing_chat">Импорт…</string>
     <string name="export_chat">Экспортировать текущий чат</string>
-    <string name="export_chat_desc">Экспорт JSONL; встроенные изображения можно восстановить в RPClient</string>
+    <string name="export_chat_desc">Экспорт JSONL; встроенные изображения можно восстановить в Rain AI</string>
     <string name="exporting_chat">Экспорт чата…</string>
     <string name="export_chat_success">Чат экспортирован</string>
     <string name="export_chat_failed">Не удалось экспортировать чат</string>
@@ -991,7 +991,7 @@
     <string name="story_summary_updated">Сводка сюжета обновлена</string>
     <string name="prompt_source_story_summary">Сводка сюжета</string>
     <string name="request_extensions">Расширения запроса</string>
-    <string name="request_body_patch_description">Добавляет в сформированное тело запроса дополнительные поля, включая нативные настройки рассуждений поставщика. RPClient защищает поля структуры и генерации, которыми управляет приложение.</string>
+    <string name="request_body_patch_description">Добавляет в сформированное тело запроса дополнительные поля, включая нативные настройки рассуждений поставщика. Rain AI защищает поля структуры и генерации, которыми управляет приложение.</string>
     <string name="request_body_patch_json">JSON-патч тела запроса</string>
     <string name="edit_request_body_patch">Изменить расширенный JSON</string>
     <string name="request_body_patch_editor_title">Изменить патч тела запроса</string>
@@ -999,7 +999,7 @@
     <string name="openrouter_preferred_provider">Предпочитать указанного вышестоящего поставщика OpenRouter</string>
     <string name="openrouter_provider_slug">Идентификатор вышестоящего поставщика (например, deepinfra)</string>
     <string name="openrouter_allow_fallbacks">Разрешить резервного вышестоящего поставщика</string>
-    <string name="openrouter_session_affinity_note">В режиме Auto RPClient отправляет стабильный анонимный ID сессии для каждого диалога, чтобы включить закреплённую маршрутизацию. Включённый порядок предпочитаемых вышестоящих поставщиков имеет приоритет.</string>
+    <string name="openrouter_session_affinity_note">В режиме Auto Rain AI отправляет стабильный анонимный ID сессии для каждого диалога, чтобы включить закреплённую маршрутизацию. Включённый порядок предпочитаемых вышестоящих поставщиков имеет приоритет.</string>
     <string name="add_tag">Добавить тег</string>
     <string name="add_keyword">Добавить ключевое слово</string>
     <string name="add_category">Добавить категорию</string>
@@ -1124,7 +1124,7 @@
     <string name="story_structure_update_failed">Не удалось обновить структуру истории</string>
     <string name="no_model_configured">Модель не настроена</string>
     <string name="no_model_provider_title">Требуется настройка модели</string>
-    <string name="no_model_provider_desc">RPClient — это локальный клиент без встроенных моделей ИИ. Пожалуйста, настройте и включите ключ API (например, OpenAI, Gemini, Claude, DeepSeek) в настройках моделей, чтобы начать общение.</string>
+    <string name="no_model_provider_desc">Rain AI — это локальный клиент без встроенных моделей ИИ. Пожалуйста, настройте и включите ключ API (например, OpenAI, Gemini, Claude, DeepSeek) в настройках моделей, чтобы начать общение.</string>
     <string name="no_model_provider_banner">Модель не настроена. Нажмите здесь, чтобы настроить ключ API.</string>
     <string name="go_to_model_settings">Настроить</string>
     <string name="prompt_max_history_messages">Максимум сообщений истории в промпте</string>
@@ -1292,14 +1292,14 @@
     <string name="content_search_index_cleaning">Удаление индекса и освобождение места…</string>
     <string name="content_search_index_cleanup_failed">Не удалось завершить очистку. Освободите место или дождитесь завершения других задач и повторите попытку. Ускорение поиска остаётся выключенным.</string>
     <string name="backup_restore_title">Резервное копирование и восстановление</string>
-    <string name="backup_restore_security_warning">Безопасность: RPClient-Portable-Data.zip не зашифрован. Архив содержит ключи API, пользовательские заголовки, журналы запросов, личные беседы и вложения. Любой владелец ZIP может прочитать эти данные; храните его в безопасном месте.</string>
+    <string name="backup_restore_security_warning">Безопасность: RainAI-Portable-Data.zip не зашифрован. Архив содержит ключи API, пользовательские заголовки, журналы запросов, личные беседы и вложения. Любой владелец ZIP может прочитать эти данные; храните его в безопасном месте.</string>
     <string name="backup_export_action">Экспортировать ZIP-копию</string>
     <string name="backup_restore_action">Восстановить из ZIP</string>
     <string name="backup_done">Готово</string>
     <string name="backup_working">Обработка…</string>
     <string name="backup_export_success">Резервная копия экспортирована.</string>
-    <string name="backup_restore_success">Копия восстановлена. Перезапуск RPClient…</string>
-    <string name="backup_restarting">Перезапуск RPClient для открытия восстановленных данных…</string>
+    <string name="backup_restore_success">Копия восстановлена. Перезапуск Rain AI…</string>
+    <string name="backup_restarting">Перезапуск Rain AI для открытия восстановленных данных…</string>
     <string name="backup_operation_failed">Ошибка операции: %1$s</string>
     <string name="backup_restore_confirm_title">Заменить текущие данные приложения?</string>
     <string name="backup_restore_confirm_message">Полное восстановление заменяет провайдеров и ключи API, персонажей, истории, личные и групповые чаты, книги мира, скрипты regex, записи об использовании, журналы запросов, настройки и вложения. Данные не объединяются. Сначала экспортируйте копию, если текущие данные могут понадобиться.</string>
@@ -1313,16 +1313,16 @@
     <string name="backup_export_title">Экспорт полной резервной копии</string>
     <string name="backup_export_desc">Экспортируйте все данные приложения, включая персонажей, истории, чаты, книги мира, настройки провайдеров, ключи API, параметры и вложения в ZIP-архив.</string>
     <string name="backup_restore_section_title">Восстановление из резервной копии</string>
-    <string name="backup_restore_section_desc">Восстановление всех данных приложения из ранее экспортированной резервной копии ZIP. Восстановление заменит все текущие данные и перезапустит RPClient.</string>
+    <string name="backup_restore_section_desc">Восстановление всех данных приложения из ранее экспортированной резервной копии ZIP. Восстановление заменит все текущие данные и перезапустит Rain AI.</string>
     <string name="backup_security_title">Безопасность и конфиденциальность</string>
     <string name="backup_status_title">Текущий статус</string>
     <string name="message_edit_separate_think">Отделять рассуждения</string>
     <string name="backup_details_title">Технические подробности</string>
     <string name="backup_details_copy">Копировать</string>
     <string name="backup_details_copied">Подробности скопированы</string>
-    <string name="backup_restore_done">Восстановление завершено. Просмотрите подробности ниже, затем перезапустите RPClient, чтобы загрузить восстановленные данные.</string>
-    <string name="backup_restart_required">RPClient необходимо перезапустить, чтобы заново открыть данные. Просмотрите подробности ниже и перезапустите.</string>
-    <string name="backup_restart_now">Перезапустить RPClient</string>
+    <string name="backup_restore_done">Восстановление завершено. Просмотрите подробности ниже, затем перезапустите Rain AI, чтобы загрузить восстановленные данные.</string>
+    <string name="backup_restart_required">Rain AI необходимо перезапустить, чтобы заново открыть данные. Просмотрите подробности ниже и перезапустите.</string>
+    <string name="backup_restart_now">Перезапустить Rain AI</string>
     <string name="provider_system_prompt">Системный промпт модели</string>
     <string name="provider_system_prompt_description">Всегда добавляется в начало каждого запроса к этой модели, включая сводки и проверки подключения. Инструкции учитываются в бюджете входных токенов для чатов, историй и сводок. Оставьте пустым, чтобы отключить.</string>
     <string name="provider_system_prompt_placeholder">Необязательные инструкции для этой модели</string>

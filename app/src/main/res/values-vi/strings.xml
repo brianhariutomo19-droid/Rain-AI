@@ -15,9 +15,9 @@
     <string name="github_repo_label">Kho lưu trữ GitHub</string>
     <string name="visit_repo">Truy cập</string>
     <string name="rate_app">Đánh giá ứng dụng</string>
-    <string name="rate_app_desc">Đánh giá RPClient trên cửa hàng ứng dụng</string>
+    <string name="rate_app_desc">Đánh giá Rain AI trên cửa hàng ứng dụng</string>
     <string name="rate_on_google_play">Google Play</string>
-    <string name="rate_card_title">Bạn thích RPClient chứ?</string>
+    <string name="rate_card_title">Bạn thích Rain AI chứ?</string>
     <string name="rate_card_desc">Hãy để lại đánh giá 5 sao trên Google Play để ủng hộ chúng tôi liên tục cập nhật và phát triển.</string>
     <string name="rate_card_action">Đánh giá trên Google Play</string>
     <string name="feedback_label">Phản hồi</string>
@@ -32,7 +32,7 @@
     <string name="open_source_license">Giấy phép mã nguồn mở</string>
     <string name="open_source_license_desc">Tự do &amp; Mã nguồn mở · Theo giấy phép MIT</string>
     <string name="about_crafted_with_love">Được tạo ra với niềm đam mê dành cho người nhập vai &amp; người kể chuyện</string>
-    <string name="about_copyright">RPClient · Phần mềm mã nguồn mở</string>
+    <string name="about_copyright">Rain AI · Phần mềm mã nguồn mở</string>
 
     <!-- Main Layout -->
     <string name="home">Trang chủ</string>
@@ -628,7 +628,7 @@ Thất bại: %2$d</string>
     <string name="request_body_patch_status_default">Cấu trúc yêu cầu mặc định ({})</string>
     <string name="reset">Đặt lại</string>
     <string name="reset_to_default">Đặt lại</string>
-    <string name="request_body_patch_description">Hợp nhất các trường bổ sung, bao gồm cài đặt suy luận gốc của nhà cung cấp, vào thân yêu cầu được tạo. RPClient bảo vệ các trường cấu trúc và tạo nội dung do ứng dụng quản lý.</string>
+    <string name="request_body_patch_description">Hợp nhất các trường bổ sung, bao gồm cài đặt suy luận gốc của nhà cung cấp, vào thân yêu cầu được tạo. Rain AI bảo vệ các trường cấu trúc và tạo nội dung do ứng dụng quản lý.</string>
     <string name="request_body_patch_json">JSON Patch thân yêu cầu</string>
     <string name="edit_request_body_patch">Chỉnh sửa</string>
     <string name="request_body_patch_editor_title">Chỉnh sửa JSON Patch thân yêu cầu</string>
@@ -636,7 +636,7 @@ Thất bại: %2$d</string>
     <string name="openrouter_preferred_provider">Ưu tiên nhà cung cấp thượng nguồn OpenRouter cụ thể</string>
     <string name="openrouter_provider_slug">Định danh nhà cung cấp thượng nguồn (ví dụ: deepinfra)</string>
     <string name="openrouter_allow_fallbacks">Cho phép nhà cung cấp thượng nguồn dự phòng</string>
-    <string name="openrouter_session_affinity_note">Ở chế độ Tự động, RPClient sẽ gửi một ID phiên ẩn danh và ổn định cho mỗi cuộc trò chuyện để định tuyến cố định. Thứ tự nhà cung cấp thượng nguồn ưu tiên sẽ được áp dụng trước khi được bật.</string>
+    <string name="openrouter_session_affinity_note">Ở chế độ Tự động, Rain AI sẽ gửi một ID phiên ẩn danh và ổn định cho mỗi cuộc trò chuyện để định tuyến cố định. Thứ tự nhà cung cấp thượng nguồn ưu tiên sẽ được áp dụng trước khi được bật.</string>
     <string name="save">Lưu</string>
     <string name="model_test">Kiểm tra mô hình</string>
     <string name="send_short_message">Gửi một tin nhắn ngắn để xác minh kết nối</string>
@@ -956,7 +956,7 @@ Mở Cài đặt mô hình để kiểm tra khóa API, URL cơ sở, tên mô h�
     <string name="no_matching_characters">Không có nhân vật phù hợp</string>
     <string name="importing_chat">Đang nhập…</string>
     <string name="export_chat">Xuất cuộc trò chuyện hiện tại</string>
-    <string name="export_chat_desc">Xuất JSONL; RPClient có thể khôi phục ảnh được nhúng</string>
+    <string name="export_chat_desc">Xuất JSONL; Rain AI có thể khôi phục ảnh được nhúng</string>
     <string name="exporting_chat">Đang xuất cuộc trò chuyện…</string>
     <string name="export_chat_success">Đã xuất cuộc trò chuyện</string>
     <string name="export_chat_failed">Xuất cuộc trò chuyện thất bại</string>
@@ -1120,7 +1120,7 @@ Mở Cài đặt mô hình để kiểm tra khóa API, URL cơ sở, tên mô h�
     <string name="model_config_delete_failed">Không thể xóa cấu hình mô hình</string>
     <string name="no_model_configured">Chưa cấu hình mô hình</string>
     <string name="no_model_provider_title">Cần có nhà cung cấp mô hình</string>
-    <string name="no_model_provider_desc">RPClient là ứng dụng chạy cục bộ và không cung cấp sẵn mô hình AI. Vui lòng cấu hình và bật một Khóa API (ví dụ: OpenAI, Gemini, Claude, DeepSeek) trong Cài đặt mô hình để bắt đầu trò chuyện.</string>
+    <string name="no_model_provider_desc">Rain AI là ứng dụng chạy cục bộ và không cung cấp sẵn mô hình AI. Vui lòng cấu hình và bật một Khóa API (ví dụ: OpenAI, Gemini, Claude, DeepSeek) trong Cài đặt mô hình để bắt đầu trò chuyện.</string>
     <string name="no_model_provider_banner">Chưa cấu hình mô hình nào. Chạm vào đây để thiết lập khóa API.</string>
     <string name="go_to_model_settings">Cấu hình</string>
     <string name="prompt_max_history_messages">Số tin nhắn lịch sử tối đa trong prompt</string>
@@ -1288,14 +1288,14 @@ Mở Cài đặt mô hình để kiểm tra khóa API, URL cơ sở, tên mô h�
     <string name="content_search_index_cleaning">Đang xóa chỉ mục và giải phóng dung lượng…</string>
     <string name="content_search_index_cleanup_failed">Chưa thể hoàn tất dọn dẹp. Hãy giải phóng dung lượng hoặc chờ các tác vụ khác kết thúc rồi thử lại. Tăng tốc tìm kiếm vẫn tắt.</string>
     <string name="backup_restore_title">Sao lưu và khôi phục</string>
-    <string name="backup_restore_security_warning">Bảo mật: RPClient-Portable-Data.zip không được mã hóa. Tệp chứa khóa API, tiêu đề tùy chỉnh, nhật ký yêu cầu, hội thoại riêng tư và tệp đính kèm. Bất kỳ ai có ZIP đều có thể đọc dữ liệu; hãy lưu giữ an toàn.</string>
+    <string name="backup_restore_security_warning">Bảo mật: RainAI-Portable-Data.zip không được mã hóa. Tệp chứa khóa API, tiêu đề tùy chỉnh, nhật ký yêu cầu, hội thoại riêng tư và tệp đính kèm. Bất kỳ ai có ZIP đều có thể đọc dữ liệu; hãy lưu giữ an toàn.</string>
     <string name="backup_export_action">Xuất bản sao lưu ZIP</string>
     <string name="backup_restore_action">Khôi phục từ ZIP</string>
     <string name="backup_done">Xong</string>
     <string name="backup_working">Đang xử lý…</string>
     <string name="backup_export_success">Đã xuất bản sao lưu.</string>
-    <string name="backup_restore_success">Đã khôi phục. Đang khởi động lại RPClient…</string>
-    <string name="backup_restarting">Đang khởi động lại RPClient để mở dữ liệu đã khôi phục…</string>
+    <string name="backup_restore_success">Đã khôi phục. Đang khởi động lại Rain AI…</string>
+    <string name="backup_restarting">Đang khởi động lại Rain AI để mở dữ liệu đã khôi phục…</string>
     <string name="backup_operation_failed">Thao tác thất bại: %1$s</string>
     <string name="backup_restore_confirm_title">Thay thế dữ liệu ứng dụng hiện tại?</string>
     <string name="backup_restore_confirm_message">Khôi phục toàn bộ sẽ thay thế nhà cung cấp và khóa API, nhân vật, truyện, trò chuyện cá nhân và nhóm, sách thế giới, tập lệnh regex, dữ liệu sử dụng, nhật ký yêu cầu, tùy chọn và tệp đính kèm. Không hợp nhất dữ liệu. Hãy xuất bản sao lưu trước nếu cần giữ dữ liệu hiện tại.</string>
@@ -1309,16 +1309,16 @@ Mở Cài đặt mô hình để kiểm tra khóa API, URL cơ sở, tên mô h�
     <string name="backup_export_title">Xuất bản sao lưu đầy đủ</string>
     <string name="backup_export_desc">Đóng gói và xuất toàn bộ dữ liệu ứng dụng bao gồm nhân vật, truyện, trò chuyện, sách thế giới, cấu hình nhà cung cấp, khóa API, tùy chọn và tệp đính kèm vào tệp ZIP.</string>
     <string name="backup_restore_section_title">Khôi phục từ bản sao lưu</string>
-    <string name="backup_restore_section_desc">Khôi phục toàn bộ dữ liệu ứng dụng từ tệp sao lưu ZIP đã xuất trước đó. Thao tác khôi phục sẽ thay thế toàn bộ dữ liệu hiện tại và tự động khởi động lại RPClient.</string>
+    <string name="backup_restore_section_desc">Khôi phục toàn bộ dữ liệu ứng dụng từ tệp sao lưu ZIP đã xuất trước đó. Thao tác khôi phục sẽ thay thế toàn bộ dữ liệu hiện tại và tự động khởi động lại Rain AI.</string>
     <string name="backup_security_title">Thông báo bảo mật và quyền riêng tư</string>
     <string name="backup_status_title">Trạng thái hiện tại</string>
     <string name="message_edit_separate_think">Tách suy luận</string>
     <string name="backup_details_title">Chi tiết kỹ thuật</string>
     <string name="backup_details_copy">Sao chép</string>
     <string name="backup_details_copied">Đã sao chép chi tiết</string>
-    <string name="backup_restore_done">Khôi phục xong. Hãy xem chi tiết bên dưới rồi khởi động lại RPClient để tải dữ liệu đã khôi phục.</string>
-    <string name="backup_restart_required">RPClient cần khởi động lại để mở lại dữ liệu. Hãy xem chi tiết bên dưới rồi khởi động lại.</string>
-    <string name="backup_restart_now">Khởi động lại RPClient</string>
+    <string name="backup_restore_done">Khôi phục xong. Hãy xem chi tiết bên dưới rồi khởi động lại Rain AI để tải dữ liệu đã khôi phục.</string>
+    <string name="backup_restart_required">Rain AI cần khởi động lại để mở lại dữ liệu. Hãy xem chi tiết bên dưới rồi khởi động lại.</string>
+    <string name="backup_restart_now">Khởi động lại Rain AI</string>
     <string name="provider_system_prompt">Prompt hệ thống của mô hình</string>
     <string name="provider_system_prompt_description">Luôn được thêm vào đầu mọi yêu cầu dùng mô hình này, kể cả tóm tắt và kiểm tra kết nối. Chỉ dẫn này được tính vào ngân sách đầu vào cho cuộc trò chuyện, câu chuyện và bản tóm tắt. Để trống để tắt.</string>
     <string name="provider_system_prompt_placeholder">Chỉ dẫn tùy chọn cho mô hình này</string>

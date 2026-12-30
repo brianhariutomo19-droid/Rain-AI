@@ -18,10 +18,10 @@ object AppModel : KotprefModel() {
     const val EMAIL = "kafuuneko@gmail.com"
 
     // 仓库地址。
-    const val GITHUB_REPO = "https://github.com/KafuuNeko/RPClient"
+    const val GITHUB_REPO = "https://github.com/brianhariutomo19-droid/Rain-AI"
 
     // 仓库展示名称。
-    const val GITHUB_REPO_NAME = "KafuuNeko/RPClient"
+    const val GITHUB_REPO_NAME = "brianhariutomo19-droid/Rain-AI"
 
     // Discord 社区永久邀请地址。
     const val DISCORD_INVITE_URL = "https://discord.gg/4QfZgEvBYV"

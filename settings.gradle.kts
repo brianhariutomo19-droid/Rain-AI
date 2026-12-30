@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "RPClient"
+rootProject.name = "Rain-AI"
 include(":app")

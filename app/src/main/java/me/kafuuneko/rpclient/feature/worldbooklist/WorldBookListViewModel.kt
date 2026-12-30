@@ -326,7 +326,7 @@ class WorldBookListViewModel : CoreViewModelWithEvent<WorldBookListUiIntent, Wor
             .format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss-'UTC'XX", Locale.ROOT))
         WorldBookListViewEvent.OpenWorldBookArchiveExporter(
             ids,
-            "RPClient-WorldBooks-$timestamp.zip"
+            "RainAI-WorldBooks-$timestamp.zip"
         ).tryEmit()
     }
 
