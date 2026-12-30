@@ -61,10 +61,11 @@ interface CharacterDao : MutableDao<Character> {
      * @return 按最近活动倒序排列的角色概览。
      */
     @Query(
-        "SELECT a.characterId, c.name AS characterName, c.avatar AS avatarUuid, a.title AS latestTitle, " +
-            "MAX(a.latestTime) AS latestTime, COUNT(*) AS contentCount " +
-            "FROM (" + CHARACTER_CONTENT + ") a JOIN character c ON c.id = a.characterId " +
-            "GROUP BY a.characterId ORDER BY MAX(a.latestTime) DESC, a.characterId DESC"
+        "SELECT c.id AS characterId, c.name AS characterName, c.avatar AS avatarUuid, " +
+            "COALESCE(a.title, c.creatorNotes) AS latestTitle, " +
+            "COALESCE(MAX(a.latestTime), 0) AS latestTime, COUNT(a.characterId) AS contentCount " +
+            "FROM character c LEFT JOIN (" + CHARACTER_CONTENT + ") a ON c.id = a.characterId " +
+            "GROUP BY c.id ORDER BY MAX(a.latestTime) DESC, c.id DESC"
     )
     suspend fun getRecentCharacters(): List<RecentCharacterOverview>
 

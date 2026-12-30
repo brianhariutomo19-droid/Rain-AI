@@ -57,6 +57,7 @@ import me.kafuuneko.rpclient.libs.regex.RegexScriptRuntime
 import me.kafuuneko.rpclient.libs.room.AppDatabase
 import me.kafuuneko.rpclient.libs.room.RequestLogDatabase
 import me.kafuuneko.rpclient.libs.room.migration.PersonaSchemaMigration
+import me.kafuuneko.rpclient.libs.character.BuiltinCharacterSeeder
 import me.kafuuneko.rpclient.libs.room.repository.CharacterRepository
 import me.kafuuneko.rpclient.libs.room.repository.ChatRepository
 import me.kafuuneko.rpclient.libs.room.repository.ContentSearchRepository
@@ -109,6 +110,7 @@ class RPClientApp : Application() {
             koinApplication.koin.get<AppUpgradeManager>().upgrade()
             koinApplication.koin.get<FileRepository>().cleanupAbandonedFiles()
             koinApplication.koin.get<ContentSearchRepository>().restore()
+            koinApplication.koin.get<BuiltinCharacterSeeder>().seed()
         }
     }
 
@@ -140,6 +142,7 @@ internal val appModules = module {
     }
 
     single { Gson() }
+    single { BuiltinCharacterSeeder(androidContext(), get(), get(), get()) }
 
     single {
         LLMClientFactory(
