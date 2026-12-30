@@ -1578,4 +1578,10 @@ Gagal: %2$d</string>
     <string name="provider_lan_allow">Izinkan akses ke model di jaringan lokal</string>
     <string name="provider_lan_open_settings">Buka setelan untuk mengizinkan akses jaringan lokal</string>
     <string name="generation_error_network_lan_hint">Tidak dapat terhubung ke layanan model. Periksa koneksi Anda. Jika model berjalan di perangkat lain di jaringan Anda, izinkan akses jaringan lokal di konfigurasi model.</string>
+    <string name="nav_chats">Chats</string>
+    <string name="nav_profile">Profil</string>
+    <string name="category_for_you">Untukmu</string>
+    <string name="category_female">Cewek</string>
+    <string name="category_male">Cowok</string>
+    <string name="chat_online">online</string>
 </resources>

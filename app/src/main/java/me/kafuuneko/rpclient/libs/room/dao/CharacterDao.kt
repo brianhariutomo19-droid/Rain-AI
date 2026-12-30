@@ -63,7 +63,9 @@ interface CharacterDao : MutableDao<Character> {
     @Query(
         "SELECT c.id AS characterId, c.name AS characterName, c.avatar AS avatarUuid, " +
             "COALESCE(a.title, c.creatorNotes) AS latestTitle, " +
-            "COALESCE(MAX(a.latestTime), 0) AS latestTime, COUNT(a.characterId) AS contentCount " +
+            "COALESCE(MAX(a.latestTime), 0) AS latestTime, COUNT(a.characterId) AS contentCount, " +
+            "CASE WHEN c.creatorNotes != '' THEN c.creatorNotes ELSE c.description END AS description, " +
+            "c.characterTags AS tags " +
             "FROM character c LEFT JOIN (" + CHARACTER_CONTENT + ") a ON c.id = a.characterId " +
             "GROUP BY c.id ORDER BY MAX(a.latestTime) DESC, c.id DESC"
     )

@@ -243,10 +243,10 @@ private fun CustomChatTopBar(
                 avatarText = character.avatarText,
                 avatarColor = character.accentColor,
                 image = character.avatarImage,
-                size = 36,
+                size = 42,
             )
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(10.dp))
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -256,22 +256,20 @@ private fun CustomChatTopBar(
                     overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
+                val status = chatStatusText(
+                    loadState = loadState,
+                    generationState = generationState,
+                    streamEnabled = streamEnabled,
+                    hasAvailableProvider = hasAvailableProvider,
+                )
                 Text(
-                    text = buildString {
-                        append(session.title)
-                        val status = chatStatusText(
-                            loadState = loadState,
-                            generationState = generationState,
-                            streamEnabled = streamEnabled,
-                            hasAvailableProvider = hasAvailableProvider,
-                        )
-                        if (status.isNotBlank()) {
-                            append(" • ")
-                            append(status)
-                        }
-                    },
+                    text = status.ifBlank { "● " + stringResource(R.string.chat_online) },
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                    color = if (status.isBlank()) {
+                        Color(0xFF00B894)
+                    } else {
+                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                    },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

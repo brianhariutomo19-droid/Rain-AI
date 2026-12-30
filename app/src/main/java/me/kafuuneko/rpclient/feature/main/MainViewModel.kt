@@ -16,6 +16,7 @@ import me.kafuuneko.rpclient.feature.about.AboutActivity
 import me.kafuuneko.rpclient.feature.appearance.AppearanceActivity
 import me.kafuuneko.rpclient.feature.backuprestore.BackupRestoreActivity
 import me.kafuuneko.rpclient.feature.charactercontent.CharacterContentActivity
+import me.kafuuneko.rpclient.feature.characteredit.CharacterEditActivity
 import me.kafuuneko.rpclient.feature.characterlist.CharacterListActivity
 import me.kafuuneko.rpclient.feature.chat.ChatActivity
 import me.kafuuneko.rpclient.feature.chatcreate.ChatCreateActivity
@@ -78,7 +79,6 @@ import me.kafuuneko.rpclient.feature.tokenusage.TokenUsageActivity
 import me.kafuuneko.rpclient.feature.worldbooklist.WorldBookListActivity
 import me.kafuuneko.rpclient.libs.AppModel
 import me.kafuuneko.rpclient.libs.PrivacyNoticeModel
-import me.kafuuneko.rpclient.model.HomeRecentMode
 import me.kafuuneko.rpclient.libs.chat.ChatArchive
 import me.kafuuneko.rpclient.libs.chat.ChatArchiveRepository
 import me.kafuuneko.rpclient.libs.chat.ChatCharacterMatcher
@@ -107,6 +107,7 @@ import me.kafuuneko.rpclient.libs.room.repository.StoryRepository
 import me.kafuuneko.rpclient.libs.room.repository.UserPersonaRepository
 import me.kafuuneko.rpclient.libs.search.SearchIndexState
 import me.kafuuneko.rpclient.libs.search.SearchKind
+import me.kafuuneko.rpclient.model.HomeRecentMode
 import me.kafuuneko.rpclient.ui.theme.AppThemeManager
 import me.kafuuneko.rpclient.utils.stripThinkBlocks
 import me.kafuuneko.rpclient.utils.toPreview
@@ -199,7 +200,10 @@ class MainViewModel : CoreViewModelWithEvent<MainUiIntent, MainUiState>(
                 Route.Main -> MainPage.Home
                 Route.Setting, Route.SummarySettings -> MainPage.Settings
             },
-            homeState = buildHomeState(),
+            homeState = withContext(Dispatchers.IO) {
+                AppModel.homeRecentMode = HomeRecentMode.RecentCharacters.persistedValue
+                buildHomeState()
+            },
             settingsState = buildSettingsState(providers, selectedProvider, allProviders),
             dialogState = if (showPrivacyNotice) {
                 MainDialogState.PrivacyNotice
@@ -253,7 +257,7 @@ class MainViewModel : CoreViewModelWithEvent<MainUiIntent, MainUiState>(
             return
         }
         if (uiState.selectedPage != MainPage.Home && uiState.initialRoute != Route.SummarySettings) {
-            uiState.copy(selectedPage = MainPage.Home).setup()
+            onSelectPage(MainUiIntent.SelectPage(MainPage.Home))
             return
         }
         // 退出前完成已接受的名称修改，避免随 ViewModel 销毁取消写入。
@@ -690,9 +694,14 @@ class MainViewModel : CoreViewModelWithEvent<MainUiIntent, MainUiState>(
 
     /** 切换主页底部导航标签页（首页 / 设置）。 */
     @UiIntentObserver(MainUiIntent.SelectPage::class)
-    private fun onSelectPage(intent: MainUiIntent.SelectPage) {
+    private suspend fun onSelectPage(intent: MainUiIntent.SelectPage) {
         val uiState = getOrNull<MainUiState.Normal>() ?: return
+        if (uiState.homeState.activeSelection != null) return
         uiState.copy(selectedPage = intent.page).setup()
+        // 首页与聊天页默认展示角色列表。
+        if (intent.page == MainPage.Home || intent.page == MainPage.Chats) {
+            onSelectRecentMode(MainUiIntent.SelectRecentMode(HomeRecentMode.RecentCharacters))
+        }
     }
 
     /** 观察持久索引状态，只更新对应面板并撤销已经过期的确认窗口。 */
@@ -999,6 +1008,13 @@ class MainViewModel : CoreViewModelWithEvent<MainUiIntent, MainUiState>(
     private fun onOpenCharacterManager() {
         if (!isStateOf<MainUiState.Normal>()) return
         AppViewEvent.StartActivity(CharacterListActivity::class.java).tryEmit()
+    }
+
+    /** 打开空白角色编辑页。 */
+    @UiIntentObserver(MainUiIntent.CreateCharacter::class)
+    private fun onCreateCharacter() {
+        if (!isStateOf<MainUiState.Normal>()) return
+        AppViewEvent.StartActivity(CharacterEditActivity::class.java).tryEmit()
     }
 
     /** 打开世界书管理列表页。 */

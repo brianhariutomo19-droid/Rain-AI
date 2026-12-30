@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AddComment
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Book
@@ -42,6 +43,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -97,270 +99,75 @@ import me.kafuuneko.rpclient.ui.widgets.RecentContentCard
 import me.kafuuneko.rpclient.ui.widgets.RpInfoCard
 import me.kafuuneko.rpclient.ui.widgets.RpLazyColumn
 
+/** 聊天页：角色列表或全部会话，支持多选操作。 */
 @Composable
-private fun HeroEntryCard(
-    modifier: Modifier = Modifier,
-    title: String,
-    subtitle: String,
-    onClick: () -> Unit,
-) {
-    // 点击由卡片接管，使焦点反馈与模糊底板共用完整圆角边界。
-    AppCard(
-        modifier = modifier.fillMaxWidth(),
-        onClick = onClick,
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        ),
-        border = BorderStroke(
-            width = 0.5.dp,
-            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.28f),
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            AppSurface(
-                modifier = Modifier.size(48.dp),
-                shape = RoundedCornerShape(15.dp),
-                color = MaterialTheme.colorScheme.primary,
-                shadowElevation = 2.dp,
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.Rounded.AddComment,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(24.dp),
-                    )
-                }
-            }
-            Spacer(modifier = Modifier.width(14.dp))
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(3.dp),
-            ) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            AppSurface(
-                modifier = Modifier.size(32.dp),
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.size(20.dp),
-                    )
-                }
-            }
-        }
-    }
-}
-
-/** 单个紧凑资产管理胶囊卡片，带数量 Badge。 */
-@Composable
-private fun HomeAssetCapsule(
-    modifier: Modifier = Modifier,
-    icon: ImageVector,
-    title: String,
-    count: Int? = null,
-    onClick: () -> Unit,
-) {
-    // 资产入口与数量徽标分别布局，点击反馈由外层卡片统一裁切。
-    AppCard(
-        modifier = modifier,
-        onClick = onClick,
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(
-            width = 0.5.dp,
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.22f),
-        ),
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 11.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Box(contentAlignment = Alignment.TopEnd) {
-                AppSurface(
-                    modifier = Modifier.size(36.dp),
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            imageVector = icon,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp),
-                        )
-                    }
-                }
-                if (count != null) {
-                    AppSurface(
-                        modifier = Modifier.offset(x = 6.dp, y = (-4).dp),
-                        shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primary,
-                        shadowElevation = 1.dp,
-                    ) {
-                        Text(
-                            text = if (count > 99) "99+" else count.toString(),
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
-                        )
-                    }
-                }
-            }
-            Text(
-                text = title,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
-}
-
-/** 首页主体，展示资源入口、最近会话与多选操作。 */
-@Composable
-internal fun MainHomePage(
+internal fun MainChatsPage(
     state: MainHomeState,
     emit: MainUiIntent.() -> Unit,
 ) {
-    // 多选时收起创建入口，列表位置仍由主页面的独立保存域管理。
     val selectionState = state.activeSelection
     val multiSelectMode = selectionState != null
     val selectedItems = selectionState?.selectedItems.orEmpty()
 
     val listState = rememberLazyListState()
     val recent = state.recentState
+    val chatted = (recent as? MainHomeRecentState.RecentCharacters)
+        ?.characters
+        ?.filter { it.contentCount > 0 }
+        .orEmpty()
     if (recent is MainHomeRecentState.RecentCharacters) {
-        RecentAvatarViewport(listState = listState, characters = recent.characters, emit = emit)
+        RecentAvatarViewport(listState = listState, rows = chatted.map(::listOf), emit = emit)
     }
-    RpLazyColumn(
-        state = listState,
-        modifier = Modifier
-            .fillMaxSize()
-            .navigationBarsPadding(),
-        contentPadding = PaddingValues(
-            start = 18.dp,
-            top = 8.dp,
-            end = 18.dp,
-            bottom = 110.dp,
-        ),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        item {
-            Spacer(modifier = Modifier.statusBarsPadding())
-        }
-        if (multiSelectMode) {
+    Box(Modifier.fillMaxSize()) {
+        RpLazyColumn(
+            state = listState,
+            modifier = Modifier
+                .fillMaxSize()
+                .navigationBarsPadding(),
+            contentPadding = PaddingValues(start = 18.dp, end = 18.dp, bottom = 180.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
             item {
-                Text(
-                    text = stringResource(R.string.selected_count, selectedItems.size),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
+                Spacer(modifier = Modifier.statusBarsPadding())
+                if (multiSelectMode) {
+                    Text(
+                        text = stringResource(R.string.selected_count, selectedItems.size),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(vertical = 16.dp),
+                    )
+                } else {
+                    ChatsHeader(mode = recent.mode, emit = emit)
+                }
+            }
+            when (recent) {
+                is MainHomeRecentState.RecentCharacters -> chatRowItems(chatted, recent, emit)
+                is MainHomeRecentState.RecentContent -> homeContentSection(
+                    state = recent,
+                    multiSelectMode = multiSelectMode,
+                    selectedItems = selectedItems,
+                    emit = emit,
                 )
             }
-        } else {
-            homeEntryItems(state.resourceState, emit)
         }
-        homeContentSection(
-            state = recent,
-            multiSelectMode = multiSelectMode,
-            selectedItems = selectedItems,
-            emit = emit,
-        )
-    }
-}
-
-private fun LazyListScope.homeEntryItems(
-    resourceState: MainHomeResourceState,
-    emit: MainUiIntent.() -> Unit,
-) {
-    item {
-        HeroEntryCard(
-            title = stringResource(R.string.new_session),
-            subtitle = stringResource(R.string.new_session_desc),
-            onClick = { MainUiIntent.OpenCreateChat.emit() },
-        )
-    }
-    item {
-        HomeShortcutRow(resourceState, emit)
-    }
-}
-
-/** 单行横向滑动的快捷入口，为角色大图腾出首屏空间。 */
-@Composable
-private fun HomeShortcutRow(
-    resourceState: MainHomeResourceState,
-    emit: MainUiIntent.() -> Unit,
-) {
-    val itemModifier = Modifier.width(96.dp)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        HomeAssetCapsule(
-            modifier = itemModifier,
-            icon = Icons.Rounded.Person,
-            title = stringResource(R.string.character),
-            count = resourceState.totalCharacters,
-            onClick = { MainUiIntent.OpenCharacterManager.emit() },
-        )
-        HomeAssetCapsule(
-            modifier = itemModifier,
-            icon = Icons.Rounded.Groups,
-            title = stringResource(R.string.group_chat),
-            onClick = { MainUiIntent.OpenCreateGroupChat.emit() },
-        )
-        HomeAssetCapsule(
-            modifier = itemModifier,
-            icon = Icons.Rounded.AutoStories,
-            title = stringResource(R.string.story_create_story),
-            onClick = { MainUiIntent.OpenCreateStory.emit() },
-        )
-        HomeAssetCapsule(
-            modifier = itemModifier,
-            icon = Icons.Rounded.Book,
-            title = stringResource(R.string.world_book),
-            count = resourceState.totalWorldBooks,
-            onClick = { MainUiIntent.OpenWorldBookManager.emit() },
-        )
-        HomeAssetCapsule(
-            modifier = itemModifier,
-            icon = Icons.Rounded.DataObject,
-            title = stringResource(R.string.regex_script_title),
-            onClick = { MainUiIntent.OpenRegexScripts.emit() },
-        )
+        if (!multiSelectMode) {
+            FloatingActionButton(
+                onClick = { MainUiIntent.CreateCharacter.emit() },
+                shape = CircleShape,
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .navigationBarsPadding()
+                    .padding(end = 20.dp, bottom = 96.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Add,
+                    contentDescription = stringResource(R.string.create_character),
+                )
+            }
+        }
     }
 }
 
@@ -370,46 +177,12 @@ private fun LazyListScope.homeContentSection(
     selectedItems: Set<MainHomeItemSelection>,
     emit: MainUiIntent.() -> Unit,
 ) {
-    // 标题下拉与搜索共享最近区域，分类筛选只在内容分支显示。
-    item {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 2.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                RecentModeSelector(
-                    mode = state.mode,
-                    enabled = !multiSelectMode,
-                    onSelect = { MainUiIntent.SelectRecentMode(it).emit() },
-                )
-                Spacer(modifier = Modifier.weight(1f))
-                if (!multiSelectMode) {
-                    IconButton(
-                        onClick = { MainUiIntent.OpenContentSearch.emit() },
-                        modifier = Modifier.size(48.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Search,
-                            contentDescription = stringResource(R.string.content_search_title),
-                        )
-                    }
-                }
-            }
-            if (!multiSelectMode && state is MainHomeRecentState.RecentContent) {
-                HomeContentFilters(selectedTab = state.selectedContentTab, emit = emit)
-            }
-        }
+    if (!multiSelectMode && state is MainHomeRecentState.RecentContent) {
+        item { HomeContentFilters(selectedTab = state.selectedContentTab, emit = emit) }
     }
 
     when (state) {
-        is MainHomeRecentState.RecentCharacters -> {
-            recentCharacterItems(state = state, emit = emit)
-        }
+        is MainHomeRecentState.RecentCharacters -> Unit
 
         is MainHomeRecentState.RecentContent -> {
             recentContentItems(
